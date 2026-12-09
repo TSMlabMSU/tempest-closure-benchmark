@@ -1,5 +1,5 @@
 {
-  "command": "judge: the testing-set draw",
+  "command": "judge: the testing set",
   "entry": "entries/six_moment_chain/round3.py:DiagAdvectionChain",
   "solver_files": {
     "moments3.py": "5920ff2813081c7892d6d1c7709452caedccf0d0dbaed9957ce7f271a7d31751"
@@ -11,7 +11,7 @@
   },
   "time_utc": "2026-12-09T16:09:33Z",
   "set": "heldout",
-  "label": "held-out score",
+  "label": "testing-set score",
   "overall": 0.016035700031391154,
   "completion": 1.0,
   "worst": {

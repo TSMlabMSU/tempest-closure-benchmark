@@ -4,7 +4,8 @@ Reads testing_map_data.csv (this folder); writes testing_map.png and testing_map
 shown = yes are drawn.  Up the page: the error of each method over the testing cases (geometric mean of the case
 errors, each held at or above the floor 0.005); across: its run time relative to Fourier's law on the same machine,
 measured on four training cases.  The label positions are found by the same search for free space every time; a few
-are placed by hand (FIXED below).
+are placed by hand (FIXED below).  The flight path on all 32 cases (its Coulomb half run by a prototype) is a
+hollow circle.
 
 usage (from the repository's top folder; needs matplotlib): python figure/make_figure.py
 """
@@ -23,8 +24,7 @@ GROUP = {"baseline": dict(c="#ff9f0e", m="s", name="Baselines"),
          "reference": dict(c="0.6", m="D", name="Not a closure: the kinetic equation on a coarse velocity grid, for comparison")}
 LEGEND_LONG = "Existing closures (TEMPEST-model-bake-off repository;\nrun unchanged, not retrained or retuned)"
 TEXT = {"existing": "#d62728", "proposed": "black", "baseline": "#a65400", "reference": "0.45"}
-NOTE = ("32 hidden cases, generated and scored once; no closure was trained or tuned on them, and nobody saw them before "
-        "scoring. All closures run in one common setup. Run time is measured on four training cases and varies with the "
+NOTE = ("32 testing cases, not used for training. All closures run in one common setup. Run time is measured on four training cases and varies with the "
         "case. Preliminary; corrections welcome.")
 # the dense group of existing chain closures: numbered markers and a key, in this order
 COLUMN = ("Chain-closed q equation", "Chain + full second-order source", "Chain + q^2/p, in-loop tuned (beta, g, d)",
@@ -113,10 +113,13 @@ def draw(pts, path):
     ax.set_xscale("log"); ax.set_yscale("log"); ax.tick_params(labelsize=9.5)
     for g, s in GROUP.items():
         for part in (False, True):        # a method run on part of the cases is drawn alike, without its own legend entry
-            sel = [d for d in pts if d["whose"] == g and d["partial"] == part]
+            sel = [d for d in pts if d["whose"] == g and d["partial"] == part and not d["hollow"]]
             if sel:
                 ax.scatter([d["cost"] for d in sel], [d["err"] for d in sel], marker=s["m"], s=46, zorder=3,
                            facecolors=s["c"], edgecolors=s["c"], linewidths=1.3, label=None if part else s["name"])
+    hol = [d for d in pts if d["hollow"]]    # the flight path on all 32 cases (Coulomb half: prototype): a hollow circle, no legend entry
+    if hol:
+        ax.scatter([d["cost"] for d in hol], [d["err"] for d in hol], marker="o", s=46, zorder=3, facecolors="none", edgecolors="#000000", linewidths=1.3)
     lo = min(d["err"] for d in pts); hi = max(d["err"] for d in pts)
     ax.set_ylim(min(lo, FLOOR)/1.6, hi*1.8)
     xs = [d["cost"] for d in pts]; ax.set_xlim(min(xs)/2, max(xs)*4.2)
@@ -124,7 +127,7 @@ def draw(pts, path):
     ax.axhline(FLOOR, color="0.6", ls="-", lw=0.6, zorder=1)
     fl = ax.text(x0*1.08, FLOOR/1.06, "errors below 0.005 are counted as 0.005", ha="left", va="top", fontsize=8.5, color="0.35")
     ax.set_xlabel("Run time relative to Fourier's law (same machine)", fontsize=10.5)
-    ax.set_ylabel(f"Normalized temperature error against the kinetic reference run\n(geometric mean over {N} hidden cases)", fontsize=10.5)
+    ax.set_ylabel(f"Normalized temperature error against the kinetic reference run\n(geometric mean over {N} testing cases)", fontsize=10.5)
     note = textwrap.fill(NOTE, 125)
     ax.text(0.5, -0.115, note, transform=ax.transAxes, ha="center", va="top", fontsize=8.5, color="0.25")
     leg = ax.legend(fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.155 - 0.03*note.count("\n")), ncol=2, frameon=False, handletextpad=0.3, columnspacing=1.2)
@@ -161,7 +164,8 @@ def draw(pts, path):
 def main():
     with open(HERE / "testing_map_data.csv", newline="") as f:
         rows = list(csv.DictReader(f))
-    pts = [dict(name=r["name"], whose=r["whose"], err=float(r["err"]), cost=float(r["cost"]), partial=int(r["n"]) < N)
+    pts = [dict(name=r["name"], whose=r["whose"], err=float(r["err"]), cost=float(r["cost"]), partial=int(r["n"]) < N,
+               hollow=r["name"].startswith("flight path, all 32"))
            for r in rows if r["shown"] == "yes"]
     draw(pts, "testing_map")
     for d in pts:

@@ -7,7 +7,7 @@ The fluid code carries density, flow and temperature. This closure adds three mo
 ## What is derived and what is tuned
 
 - The tail damper has three weights and three widths (six numbers), fitted to the exact static linear response of the kinetic equation on k times the mean free path from 0.01 to 30, to 0.79 percent. Linear theory only; no simulation data.
-- The advection term has three numbers: c33 = 1.0, c44 = 0.0, a3 = 2.0. They were picked from a scan of 36 variants on six strongly nonlocal training cases and then frozen; no optimizer fitted them. The form of the term is empirical, not derived from kinetic theory.
+- The advection term has three numbers: c33 = 1.0, c44 = 0.0, a3 = 2.0. They were picked from a scan of 36 variants on six strongly nonlocal training cases and then fixed; no optimizer fitted them. The form of the term is empirical, not derived from kinetic theory.
 - Two stability bounds (a3 between 0.5 and 8, advection amplitude at most 2) are limits, not fitted.
 
 ## Limits

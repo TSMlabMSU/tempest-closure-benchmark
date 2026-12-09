@@ -27,14 +27,14 @@ The judge runs a closure inside the organizers' fluid code, unchanged, and compa
 
 ![Accuracy against cost on the 32 testing cases](figure/testing_map.png)
 
-Each point is one method on the 32 testing cases (the image calls them hidden cases: they were generated and scored once, after every closure was frozen, and no closure was trained or tuned on them). The flight path runs 16 of them.
+Each point is one method on the 32 testing cases, which were not used for training. The solid flight-path point runs 16 of them; the hollow circle is the flight path on all 32, with the 16 Coulomb cases run by a prototype whose code is not in this repository (its case errors are in `results/testing/flight_path_coulomb_prototype.json`): error 0.0059, and cost 18.9 measured as the summed run time over the 32 cases divided by Fourier's law's in the same scoring runs.
 
 - **Up the page: the normalized temperature error.** For one case, at each of three score times, the root-mean-square difference between the closure's temperature and the kinetic reference temperature, divided by the spread (standard deviation) of the reference temperature profile, or by 5% of the temperature excursion if that is larger; 1 means about as wrong as predicting a flat profile at the mean temperature. The case error is the mean over the three times, held between 0.005 and 1 (a run that stops early scores 1). The point is the geometric mean of the case errors.
-- **The floor at 0.005.** Even the kinetic reference's own heat flux, fed back through the fluid code, reproduces the kinetic temperature only to within up to about 0.01 on some cases (the replay error; cases whose replay error exceeds 0.01 were removed from the library). Differences below 0.005 are therefore not taken to mean anything, and errors below it are counted as 0.005. The flight path sits on the floor.
-- **Across: the run time relative to Fourier's law** on the same machine (one core, median of three runs). It is measured on four training cases (`train_g00_none`, `train_g00_poisson`, `train_g01_none`, `train_g01_poisson`), not on the testing cases, and it depends on the cases timed (see the limits).
+- **The floor at 0.005.** Even the kinetic reference's own heat flux, fed back through the fluid code, reproduces the kinetic temperature only to within up to about 0.01 on some cases (the replay error; cases whose replay error exceeds 0.01 were removed from the library). Differences below 0.005 are therefore not taken to mean anything, and errors below it are counted as 0.005. The solid flight-path point sits on the floor.
+- **Across: the run time relative to Fourier's law** on the same machine (one core, median of three runs). It is measured on four training cases (`train_g00_none`, `train_g00_poisson`, `train_g01_none`, `train_g01_poisson`), not on the testing cases, and it depends on the cases timed (see the limits); the hollow circle uses the 32-case measure described above instead.
 - Lower is more accurate; further left is faster. Orange squares: the organizers' baselines. Red triangles: existing closures, run unchanged. Black circles: the proposed closures. Grey diamond: the coarse kinetic solve, which is not a closure (it solves the kinetic equation on a coarse velocity grid) and is shown for comparison.
 
-The caption is in `figure/caption.md`, and every point's numbers are in `figure/testing_map_data.csv` (columns: `err` the error, `n` the number of cases, `raw` the error before the floor where it differs, `err_same_cases` the error over the flight path's 16 cases, `cost` the run time on the four training cases, `draw_cost` the run time on the testing set's first four cases, `cost_cases`, `spec` where the code is).
+The caption is in `figure/caption.md`, and every point's numbers are in `figure/testing_map_data.csv` (columns: `err` the error, `n` the number of cases, `raw` the error before the floor where it differs, `err_same_cases` the error over the flight path's 16 cases, `cost` the run time on the four training cases, or the 32-case measure for the hollow circle, `draw_cost` the run time on the testing set's first four cases, `cost_cases`, `spec` where the code is).
 
 ## The library and the split
 
@@ -44,9 +44,9 @@ Every case is a hot spot of width `w` in a periodic box, set by three dimensionl
 |---|---|---|---|---|---|---|
 | training (`train`) | 48 | everything visible; closures may be fitted on it | 12 | 14 | 8 | 14 |
 | check (`check`) | 20 | scores only, to choose between versions | 6 | 2 | 6 | 6 |
-| testing (`heldout`) | 32 | drawn once after the closures were frozen; scored once | 4 | 9 | 9 | 10 |
+| testing (`heldout`) | 32 | not used for training | 4 | 9 | 9 | 10 |
 
-The level of nonlocality of a case is set by its largest local Knudsen number at the start, the mean free path over the temperature gradient length, `max(lambda |dT/dx| / T)`: collisional below 0.3, mildly nonlocal from 0.3 to 1, nonlocal from 1 to 3, strongly nonlocal above 3. The case names keep the set names of the judge (`train_`, `check_`, `heldout_`); `heldout` is the testing set. All three sets are public now: a score you compute on the testing set is no longer blind.
+The level of nonlocality of a case is set by its largest local Knudsen number at the start, the mean free path over the temperature gradient length, `max(lambda |dT/dx| / T)`: collisional below 0.3, mildly nonlocal from 0.3 to 1, nonlocal from 1 to 3, strongly nonlocal above 3. The case names keep the set names of the judge (`train_`, `check_`, `heldout_`); `heldout` is the testing set.
 
 ## The closures
 

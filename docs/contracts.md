@@ -52,7 +52,7 @@ One JSON file per case, at `data/<set>/<name>.json`. The top level is fixed and 
 
 ### The block `problem` of the hot-spot family
 
-The hot-spot module reads these keys; the library records also carry the frozen family keys (ratios, units, discrete labels, kinetic grid, cell coordinates).
+The hot-spot module reads these keys; the library records also carry the fixed family keys (ratios, units, discrete labels, kinetic grid, cell coordinates).
 
 | Key | Meaning |
 |---|---|
@@ -62,7 +62,7 @@ The hot-spot module reads these keys; the library records also carry the frozen 
 | `nu0`, `nu_model` | Collision rate and its law, as in `vlb.py` and `moments3.py`: `"const"` or `"coulomb"` |
 | `field` | `"poisson"` (electric field on) or `"none"` |
 | `profile` | The starting state and the heating. `kind` names a function `(profile, L, x) -> n, u, T, heating` registered in the family's module; the heating is a profile in space, constant in time. The fluid run, the doubled-grid check and the kinetic run all call the same function, on their own grids, so both codes start from one definition |
-| `units` | Frozen physical units dictionary (`{"x": "lambda_D", "t": "1/omega_p", "v": "sqrt(T0/m)", "n": "n0", "T": "T0"}`) |
+| `units` | Fixed physical units dictionary (`{"x": "lambda_D", "t": "1/omega_p", "v": "sqrt(T0/m)", "n": "n0", "T": "T0"}`) |
 | `ratios` | Dimensionless ratios (`K0`, `C`, `H_dim`, `W_D` or `null` when `field="none"`, `max_local_knudsen`) |
 | `discrete` | Discrete regime tags (`field`, `shape`, `nu_model`, `density_profile`, `heating_regime`) |
 | `raw_params` | Dimensional parameters derived from the ratios (`w`, `Tc`, `Th`, `H0`, `n_mean`, `t_esc`) |

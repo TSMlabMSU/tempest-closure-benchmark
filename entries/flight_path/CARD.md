@@ -14,7 +14,7 @@ The class refuses the Coulomb collision law, so the judge records those cases as
 
 ## Testing-set error
 
-0.0050 over the 16 constant-rate testing cases it runs (geometric mean over those 16). `--set heldout` scores all 32 and counts the 16 Coulomb cases, which the class refuses, as failed, so its printed overall is higher. This is the smallest error the score resolves, so it does not order closures near it.
+0.0050 over the 16 constant-rate testing cases it runs (geometric mean over those 16). `--set heldout` scores all 32 and counts the 16 Coulomb cases, which the class refuses, as failed, so its printed overall is higher. A prototype that also runs the Coulomb law (its code is not in this repository) runs the other 16 testing cases; with it, the flight path's error over all 32 is 0.0059 (31 cases at the floor and one stopped by the prototype's own stop, counted as 1), at 18.9 times Fourier's law's summed run time on the same 32 cases (`results/testing/flight_path_coulomb_prototype.json`). This is the smallest error the score resolves, so it does not order closures near it.
 
 ## Run it
 
