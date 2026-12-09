@@ -1,0 +1,829 @@
+{
+  "command": "judge: the testing-set draw",
+  "entry": "closures.py:LinearKernel",
+  "solver_files": {
+    "moments3.py": "5920ff2813081c7892d6d1c7709452caedccf0d0dbaed9957ce7f271a7d31751"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1"
+  },
+  "time_utc": "2026-12-09T16:09:33Z",
+  "set": "heldout",
+  "label": "held-out score",
+  "overall": 0.12001574241260379,
+  "completion": 1.0,
+  "worst": {
+    "name": "heldout_g013_none",
+    "error": 0.26130031266318304
+  },
+  "by_regime": {
+    "collisional": 0.04912339556820045,
+    "mildly nonlocal": 0.07364574866118995,
+    "nonlocal": 0.15860112102717927,
+    "strongly nonlocal": 0.20717550154781367
+  },
+  "cost": {
+    "ratio": 1.8008539101321361,
+    "cases": [
+      "heldout_g000_none",
+      "heldout_g000_poisson",
+      "heldout_g001_none",
+      "heldout_g001_poisson"
+    ]
+  },
+  "checks": {
+    "uniform_state_zero_flux": {
+      "state": "ok",
+      "detail": "largest 0.0e+00 (limit 1e-10), on heldout_g015_poisson"
+    },
+    "mirror_symmetry": {
+      "state": "ok",
+      "detail": "largest 1.6e-14 (limit 1e-08), on heldout_g000_poisson"
+    },
+    "runs_to_the_end": {
+      "state": "ok",
+      "detail": "all cases finished"
+    },
+    "no_reference_reads": {
+      "state": "ok",
+      "detail": "none"
+    },
+    "grid_doubling": {
+      "state": "not run",
+      "detail": "needs --grid-check"
+    }
+  },
+  "passed": true,
+  "cases": [
+    {
+      "name": "heldout_g000_none",
+      "set": "heldout",
+      "group": "heldout_g000",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.017032563298334007,
+      "by_time": {
+        "17.746217429942924": 0.01183920039864289,
+        "35.49243485988585": 0.018073762294411603,
+        "70.9848697197717": 0.02118472720194752
+      },
+      "wall_s": 9.31518006324768,
+      "diagnostics": {
+        "density_error": 0.003684616071132751,
+        "heat_flux_error": 0.1940450613860296,
+        "coupled_flux_error": null
+      },
+      "reference": "74cf9dc446bc275f12fb41bb7a4376060b44100265e5ac55493ca354acc244e8",
+      "record": "4da0de640affa4977bd2c24dd262483fe35fd4f91d6c13835fc9e28e7b126de0",
+      "raw": 0.017032563298334007,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g000_poisson",
+      "set": "heldout",
+      "group": "heldout_g000",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.028561430061565085,
+      "by_time": {
+        "25.085452917421616": 0.03696072607238293,
+        "50.17090583484323": 0.028106597334107843,
+        "100.34181166968646": 0.02061696677820448
+      },
+      "wall_s": 7.2485246658325195,
+      "diagnostics": {
+        "density_error": 0.000014547949243498854,
+        "heat_flux_error": 0.10513470863537881,
+        "coupled_flux_error": null
+      },
+      "reference": "d23be4ae9ab5c590366b3af14e520e5f57a9e28636523c5f1f8772469fac3adf",
+      "record": "24760c0f4e757bdd37d3eefde6ade4654a7e083b1ed5530f2d6679756b8b817e",
+      "raw": 0.028561430061565085,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g001_none",
+      "set": "heldout",
+      "group": "heldout_g001",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.0857419969216527,
+      "by_time": {
+        "11.788073910731297": 0.10020765945157391,
+        "23.576147821462595": 0.08169519768497127,
+        "47.15229564292519": 0.0753231336284129
+      },
+      "wall_s": 17.19116497039795,
+      "diagnostics": {
+        "density_error": 0.0034614093429017074,
+        "heat_flux_error": 0.5835505164811068,
+        "coupled_flux_error": null
+      },
+      "reference": "faa762d5f2f3a8f5bdb2c4b7d509dde64596d0c8b562be7db0ceb55bfdf06359",
+      "record": "0ee46e642f98fd91871022d71bb2e7cf98e68d7656caa98cd793ff9d311204b3",
+      "raw": 0.0857419969216527,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g001_poisson",
+      "set": "heldout",
+      "group": "heldout_g001",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.13960467497810394,
+      "by_time": {
+        "23.07986658455912": 0.12321582249999616,
+        "46.15973316911824": 0.1415411304350088,
+        "92.31946633823648": 0.15405707199930693
+      },
+      "wall_s": 14.396102666854858,
+      "diagnostics": {
+        "density_error": 0.00001322446997798609,
+        "heat_flux_error": 0.7787304161206325,
+        "coupled_flux_error": null
+      },
+      "reference": "6c446d6658e4a2a3fa9a2e613d20a43b4427dbee1f9b9479c948f5ee31aea3bc",
+      "record": "c352477eadf5c26fb4a0144069d3a1e2cddbd2f41c255e795fac78e2f54ed9c1",
+      "raw": 0.13960467497810394,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g002_none",
+      "set": "heldout",
+      "group": "heldout_g002",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.04919826608643843,
+      "by_time": {
+        "13.328843023439472": 0.03984155972136046,
+        "26.657686046878943": 0.04295301488374907,
+        "53.31537209375789": 0.06480022365420576
+      },
+      "wall_s": 12.873825073242188,
+      "diagnostics": {
+        "density_error": 0.005142338733723699,
+        "heat_flux_error": 0.3731162931139933,
+        "coupled_flux_error": null
+      },
+      "reference": "f8f5f12d5c77202a29b894597584640e9e516f512ff83bc43c0314ceb492c9d4",
+      "record": "6d63f468c465ad0d733d6fedd7a13000edd79a62f6b57aec13473e822af0d377",
+      "raw": 0.04919826608643843,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g002_poisson",
+      "set": "heldout",
+      "group": "heldout_g002",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.04892536066805458,
+      "by_time": {
+        "14.88272693228845": 0.06660113858655994,
+        "29.7654538645769": 0.04713697369212601,
+        "59.5309077291538": 0.03303796972547777
+      },
+      "wall_s": 7.7812793254852295,
+      "diagnostics": {
+        "density_error": 0.00004246865161167615,
+        "heat_flux_error": 0.14731642069221734,
+        "coupled_flux_error": null
+      },
+      "reference": "415c8cded02c1af2d4bb2d1f531d5a8705d697e396da8e6a06587358ac308f2d",
+      "record": "9b779d4df2fbd605d6a69e17b7a2eac5a03bbdd54b7197616f9df10980a0e66b",
+      "raw": 0.04892536066805458,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g003_none",
+      "set": "heldout",
+      "group": "heldout_g003",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.055488385346717246,
+      "by_time": {
+        "13.317093875097513": 0.05280455684253392,
+        "26.634187750195025": 0.051489734661766755,
+        "53.26837550039005": 0.06217086453585107
+      },
+      "wall_s": 10.016663074493408,
+      "diagnostics": {
+        "density_error": 0.0073160866265348165,
+        "heat_flux_error": 0.33190368942336607,
+        "coupled_flux_error": null
+      },
+      "reference": "ecf2858e0b8bf48a71ea9f28d9089fe4a9d101146c1ec747ee8040885e157d1a",
+      "record": "1a8248e5c23c7af76a6e02fa5723bbce594fd8a6b08ed818eba06794dfed6d6f",
+      "raw": 0.055488385346717246,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g003_poisson",
+      "set": "heldout",
+      "group": "heldout_g003",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.05504305362232068,
+      "by_time": {
+        "23.412596023523292": 0.08340296693289735,
+        "46.825192047046585": 0.052219060639969596,
+        "93.65038409409317": 0.029507133294095114
+      },
+      "wall_s": 8.700868606567383,
+      "diagnostics": {
+        "density_error": 0.000017955401864838397,
+        "heat_flux_error": 0.11494952855532825,
+        "coupled_flux_error": null
+      },
+      "reference": "4c5b794d203349aa174ae182485b7a3cf6c6cd6f2ddca0d70793082c8c42a064",
+      "record": "8f687cd00d9dfb593176dad542990432e42c5dc8c93784c50467d86e0867cd45",
+      "raw": 0.05504305362232068,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g004_none",
+      "set": "heldout",
+      "group": "heldout_g004",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.05217458962718336,
+      "by_time": {
+        "12.58669257351415": 0.07317042667051034,
+        "25.1733851470283": 0.03325477529789547,
+        "50.3467702940566": 0.05009856691314428
+      },
+      "wall_s": 10.442471504211426,
+      "diagnostics": {
+        "density_error": 0.010049034726266894,
+        "heat_flux_error": 0.24025558104585323,
+        "coupled_flux_error": null
+      },
+      "reference": "31fc5b5e03319a08eac9b674f4d238aeac289d9528e984d641c7860fb5167993",
+      "record": "38427be8d0398b8e953b1d234ffe51ae2f525b6d6ce90bd0fb29fc11bd91c73d",
+      "raw": 0.05217458962718336,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g004_poisson",
+      "set": "heldout",
+      "group": "heldout_g004",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.08427955643387071,
+      "by_time": {
+        "7.048094401875036": 0.10362720409334109,
+        "14.096188803750072": 0.08459736010883243,
+        "28.192377607500145": 0.06461410509943864
+      },
+      "wall_s": 8.807760238647461,
+      "diagnostics": {
+        "density_error": 0.00024820226197389586,
+        "heat_flux_error": 0.23753484674372558,
+        "coupled_flux_error": null
+      },
+      "reference": "7f2b4b37cc51309e7571f02783d08948bc7c6af616021705fd009ab557fbee42",
+      "record": "2650f73ee324ab1f1b1d133f3e5fca3855979f7ac94cd1d1072f05d6bf39c31b",
+      "raw": 0.08427955643387071,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g005_none",
+      "set": "heldout",
+      "group": "heldout_g005",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.14752494507750039,
+      "by_time": {
+        "10.394778067195709": 0.11547291067539482,
+        "20.789556134391418": 0.15876036105924118,
+        "41.579112268782836": 0.16834156349786514
+      },
+      "wall_s": 9.325664520263672,
+      "diagnostics": {
+        "density_error": 0.0019148685038629773,
+        "heat_flux_error": 0.545124174322963,
+        "coupled_flux_error": null
+      },
+      "reference": "76cc369ab7c89d740ed6f185bb4cd563544211374e040edf3ac518f458b30330",
+      "record": "d849a050835c4a5d5bd5d9c39752acfe696f6d7b9eeef842666b814f052193fb",
+      "raw": 0.14752494507750039,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g005_poisson",
+      "set": "heldout",
+      "group": "heldout_g005",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.10759396710826637,
+      "by_time": {
+        "8.505105618143322": 0.15270298822864067,
+        "17.010211236286644": 0.08870038040182236,
+        "34.02042247257329": 0.08137853269433609
+      },
+      "wall_s": 10.439531803131104,
+      "diagnostics": {
+        "density_error": 0.000029043642556900885,
+        "heat_flux_error": 0.26372122847098173,
+        "coupled_flux_error": null
+      },
+      "reference": "bf4781586d4086319d69c9dee0cc22af36daed1cb5738b170d03ee38af94397c",
+      "record": "6fb8ad5fcaadc3cd56c4aa9679df99009c29c7b999418182f9ff5ab260307cd4",
+      "raw": 0.10759396710826637,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g006_none",
+      "set": "heldout",
+      "group": "heldout_g006",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.20144047340138158,
+      "by_time": {
+        "9.984670653608875": 0.16546442408966855,
+        "19.96934130721775": 0.1638952210562961,
+        "39.9386826144355": 0.2749617750581801
+      },
+      "wall_s": 9.941921949386597,
+      "diagnostics": {
+        "density_error": 0.005264214270599856,
+        "heat_flux_error": 0.5767538749732622,
+        "coupled_flux_error": null
+      },
+      "reference": "c800d1c509d88d49746bbc4eb95f000ffb399f788762702c8973e234243727ab",
+      "record": "5a1677aabf007f273a784e3ab2378500c950796d836e62524369555d5f1d7b7a",
+      "raw": 0.20144047340138158,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g006_poisson",
+      "set": "heldout",
+      "group": "heldout_g006",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.16469377986948774,
+      "by_time": {
+        "6.517487524799177": 0.1831159412804237,
+        "13.034975049598353": 0.17413338439516413,
+        "26.069950099196706": 0.13683201393287545
+      },
+      "wall_s": 12.474299192428589,
+      "diagnostics": {
+        "density_error": 0.00013529280223540353,
+        "heat_flux_error": 0.4072809184381682,
+        "coupled_flux_error": null
+      },
+      "reference": "2ba295a845fa1c1f516ac106be77ab963900964182d46c362ed6a2a64cfe433c",
+      "record": "3698115cbee5dd3ea6823d1901e6f6f38e67c012217c0c75e7a0d66692ffa550",
+      "raw": 0.16469377986948774,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g007_none",
+      "set": "heldout",
+      "group": "heldout_g007",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.10847386192998439,
+      "by_time": {
+        "10.546355708768521": 0.13811999669993888,
+        "21.092711417537043": 0.09468416088207393,
+        "42.185422835074085": 0.09261742820794037
+      },
+      "wall_s": 9.466188907623291,
+      "diagnostics": {
+        "density_error": 0.009645454696247306,
+        "heat_flux_error": 0.42143763401061096,
+        "coupled_flux_error": null
+      },
+      "reference": "36229d501a5473e6f455602b9cf5d5c1310d699a80ac47cefbc833249eafd2a5",
+      "record": "1393dbd761a107ee31c0adc97c1ceb0d19d750dc8c6a0389fa0abd20dadf75ec",
+      "raw": 0.10847386192998439,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g007_poisson",
+      "set": "heldout",
+      "group": "heldout_g007",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.12419554793644033,
+      "by_time": {
+        "4.301435984529553": 0.15777350688335687,
+        "8.602871969059105": 0.12909510369471253,
+        "17.20574393811821": 0.08571803323125161
+      },
+      "wall_s": 9.643584489822388,
+      "diagnostics": {
+        "density_error": 0.0008323466247160344,
+        "heat_flux_error": 0.3796085214370711,
+        "coupled_flux_error": null
+      },
+      "reference": "c14b933318a752e33f8c49a14a2fc62153c66186f41aa6e8e38254142102352c",
+      "record": "83651791e60d17c2484cfe4b7abe88c6383ed41afa92c8237c191be85ecf125a",
+      "raw": 0.12419554793644033,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g008_none",
+      "set": "heldout",
+      "group": "heldout_g008",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.14438180675826376,
+      "by_time": {
+        "9.835716450754177": 0.199218336893027,
+        "19.671432901508354": 0.13778853116530815,
+        "39.34286580301671": 0.09613855221645613
+      },
+      "wall_s": 18.741984844207764,
+      "diagnostics": {
+        "density_error": 0.01582676680465282,
+        "heat_flux_error": 0.9018298491079096,
+        "coupled_flux_error": null
+      },
+      "reference": "e718d85d6cd01d63c913776fb6efaa9b805c1b16347164b2d013d19bc412ba00",
+      "record": "7399a90550530b9c57e0d94acec70f46e4642c98717b6cea0f6f6789c4ff3ff6",
+      "raw": 0.14438180675826376,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g008_poisson",
+      "set": "heldout",
+      "group": "heldout_g008",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.23640756174311997,
+      "by_time": {
+        "23.456869126445717": 0.24063613465731803,
+        "46.913738252891434": 0.2394621289425012,
+        "93.82747650578287": 0.22912442162954075
+      },
+      "wall_s": 24.743791341781616,
+      "diagnostics": {
+        "density_error": 0.000028337303258416324,
+        "heat_flux_error": 1.6133554734572844,
+        "coupled_flux_error": null
+      },
+      "reference": "24653cc4841220526148b545886880e452b8b64cc97ae353dd4a50ba6ad85896",
+      "record": "6eda215203053986b6168a3991db54712c85d66e9474907e08149e1246df87f0",
+      "raw": 0.23640756174311997,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g009_none",
+      "set": "heldout",
+      "group": "heldout_g009",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.10455060129988818,
+      "by_time": {
+        "10.019786827426696": 0.16504849372955938,
+        "20.039573654853392": 0.05989910264559022,
+        "40.079147309706784": 0.08870420752451492
+      },
+      "wall_s": 11.11220407485962,
+      "diagnostics": {
+        "density_error": 0.01951370547669865,
+        "heat_flux_error": 0.8240520026784629,
+        "coupled_flux_error": null
+      },
+      "reference": "2fadf3c2082f28179217ea1f521c243b2916cf456951a705cde0b1af14f527a2",
+      "record": "f97e0dd839c544364100ee8e66917a75cb1bf703f51c92ed53c9f762c2b5a25d",
+      "raw": 0.10455060129988818,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g009_poisson",
+      "set": "heldout",
+      "group": "heldout_g009",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.16076023626194724,
+      "by_time": {
+        "3.181880377618591": 0.18500705851791968,
+        "6.363760755237182": 0.1816520585149856,
+        "12.727521510474364": 0.11562159175293649
+      },
+      "wall_s": 13.540610313415527,
+      "diagnostics": {
+        "density_error": 0.0027453079715905764,
+        "heat_flux_error": 0.9439638383852468,
+        "coupled_flux_error": null
+      },
+      "reference": "4f844edf500715d880f1a563097d079fc25dc89eb94ee1929c0485fa3c0bd134",
+      "record": "c80d92656fd7a8ce94f1d125008ac61b1e5bc0ec8a52e83a75758f3227c7599c",
+      "raw": 0.16076023626194724,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g010_none",
+      "set": "heldout",
+      "group": "heldout_g010",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.1380185790713818,
+      "by_time": {
+        "9.88974474476346": 0.20211414282957815,
+        "19.77948948952692": 0.13234254721495625,
+        "39.55897897905384": 0.07959904716961098
+      },
+      "wall_s": 16.579716444015503,
+      "diagnostics": {
+        "density_error": 0.02355048310655988,
+        "heat_flux_error": 0.9521804470932791,
+        "coupled_flux_error": null
+      },
+      "reference": "44cbbcc7fb9acfe308676c90e95f175b29a00fdf8b094f29739a3a7ce72539b2",
+      "record": "fa3916587a1d2aeb01a1ef99effc5753e4fcdac0e65493a4fc2672041570209d",
+      "raw": 0.1380185790713818,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g010_poisson",
+      "set": "heldout",
+      "group": "heldout_g010",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.22283873410220498,
+      "by_time": {
+        "20.971910193045055": 0.2397643172350165,
+        "41.94382038609011": 0.22456994854992854,
+        "83.88764077218022": 0.20418193652166988
+      },
+      "wall_s": 20.56982159614563,
+      "diagnostics": {
+        "density_error": 0.00005626876732144341,
+        "heat_flux_error": 1.709635835006644,
+        "coupled_flux_error": null
+      },
+      "reference": "5986e4684510b038612e018ce5c47a33ceb16f8dba6b88b67414576b34fe4d4c",
+      "record": "28ee7fc8904e0e7f38ec871380fa52f512b65fc17aeeb419f4ffde21db096ba7",
+      "raw": 0.22283873410220498,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g011_none",
+      "set": "heldout",
+      "group": "heldout_g011",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.1721059200344374,
+      "by_time": {
+        "9.138907576708394": 0.1598098905249907,
+        "18.27781515341679": 0.15631719440581154,
+        "36.55563030683358": 0.20019067517251002
+      },
+      "wall_s": 43.637285470962524,
+      "diagnostics": {
+        "density_error": 0.005446495829778161,
+        "heat_flux_error": 1.1439312716109664,
+        "coupled_flux_error": null
+      },
+      "reference": "bfd078bf5b568f0f1c35a36a3dd6571516a69c1e46af4f1cff1d4b58a2d6c1a6",
+      "record": "fd3dd2bbee2d7143d722feff9575fb26706d4c73573f448ffe55576767494131",
+      "raw": 0.1721059200344374,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g011_poisson",
+      "set": "heldout",
+      "group": "heldout_g011",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.1779410786273354,
+      "by_time": {
+        "5.341424363227878": 0.17762459189006194,
+        "10.682848726455756": 0.16546964040285572,
+        "21.365697452911512": 0.19072900358908854
+      },
+      "wall_s": 50.9106605052948,
+      "diagnostics": {
+        "density_error": 0.00019576466020857614,
+        "heat_flux_error": 1.1216420556747935,
+        "coupled_flux_error": null
+      },
+      "reference": "f0effa9f370b8a7fc9254891b4d0e6083cac8b12c60be566f47a7c7c218b319c",
+      "record": "1ebdea140a2e340786150c4b5330d05aad86748b40bcd635955f36c86d23946c",
+      "raw": 0.1779410786273354,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g012_none",
+      "set": "heldout",
+      "group": "heldout_g012",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.19432700976198966,
+      "by_time": {
+        "8.96938253706564": 0.18885349703811682,
+        "17.93876507413128": 0.19647100398791764,
+        "35.87753014826256": 0.19765652825993454
+      },
+      "wall_s": 79.35525512695312,
+      "diagnostics": {
+        "density_error": 0.006953669279406068,
+        "heat_flux_error": 1.2131428558142572,
+        "coupled_flux_error": null
+      },
+      "reference": "63a57ea128edd5e800f74f1114ae9ee30fdf4f1b26a36405ec65e3e78625b0d6",
+      "record": "332977e327caf012f4fd378d26bb5685b01e630f3693a0b86dddb829203c5c40",
+      "raw": 0.19432700976198966,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g012_poisson",
+      "set": "heldout",
+      "group": "heldout_g012",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.2240742726595105,
+      "by_time": {
+        "8.921926376280002": 0.2031051347275703,
+        "17.843852752560004": 0.2303975957543365,
+        "35.68770550512001": 0.2387200874966246
+      },
+      "wall_s": 103.43647718429565,
+      "diagnostics": {
+        "density_error": 0.00008273952721842637,
+        "heat_flux_error": 1.3301459597523322,
+        "coupled_flux_error": null
+      },
+      "reference": "de000b3411fd896dd4ee5bb8407c2c2f6b75e9f71c2cd5dacac4f39ceb0d9908",
+      "record": "ff635cb7efe3a86163a6e86820189a79e087048b8f9e937b08d40524a12ea2e4",
+      "raw": 0.2240742726595105,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g013_none",
+      "set": "heldout",
+      "group": "heldout_g013",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.26130031266318304,
+      "by_time": {
+        "9.129525081663987": 0.2274211274909916,
+        "18.259050163327974": 0.24500451088358408,
+        "36.51810032665595": 0.31147529961497344
+      },
+      "wall_s": 22.76681637763977,
+      "diagnostics": {
+        "density_error": 0.011354169596658192,
+        "heat_flux_error": 0.9137870550682851,
+        "coupled_flux_error": null
+      },
+      "reference": "89debf50d8f06a1eb2a6d74c9e978987dd8687b934c5aa652f14db4ab31bca79",
+      "record": "b03ff13cffd6dd8dad36ac661dcc623db99855c589e62fb84b5edb80a9a5125c",
+      "raw": 0.26130031266318304,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g013_poisson",
+      "set": "heldout",
+      "group": "heldout_g013",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.24689750206493302,
+      "by_time": {
+        "5.987519615494317": 0.23875289720354997,
+        "11.975039230988633": 0.260901154249509,
+        "23.950078461977267": 0.24103845474174018
+      },
+      "wall_s": 26.46244192123413,
+      "diagnostics": {
+        "density_error": 0.0002525393113269263,
+        "heat_flux_error": 0.7622303040493957,
+        "coupled_flux_error": null
+      },
+      "reference": "66c9368e6091edad79ab8a5f23b9f5f606dddc2f5dd8080c1dfccfdc2ddc5066",
+      "record": "744b257fd9fccb8ead892c50f4deb33b6a9cb29bb69869ac9220c4bdb9b08052",
+      "raw": 0.24689750206493302,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g014_none",
+      "set": "heldout",
+      "group": "heldout_g014",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.1918927522323484,
+      "by_time": {
+        "9.189810368747727": 0.20643971084271032,
+        "18.379620737495454": 0.14587889532793477,
+        "36.75924147499091": 0.22335965052640014
+      },
+      "wall_s": 18.203214168548584,
+      "diagnostics": {
+        "density_error": 0.016677529522815423,
+        "heat_flux_error": 0.8137526510969897,
+        "coupled_flux_error": null
+      },
+      "reference": "41401f4dafc626ec1f86c0d749dc3918d8088998715f69426c1c70822acb5ecd",
+      "record": "96d53521fe2c0c6ba0a8d629b5515af64093b1c765d333f3a54e82384f8465ef",
+      "raw": 0.1918927522323484,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g014_poisson",
+      "set": "heldout",
+      "group": "heldout_g014",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.2040557355211422,
+      "by_time": {
+        "3.8032564949075116": 0.2192282400883651,
+        "7.606512989815023": 0.2040784416159901,
+        "15.213025979630046": 0.1888605248590714
+      },
+      "wall_s": 21.647356748580933,
+      "diagnostics": {
+        "density_error": 0.0012303418829718703,
+        "heat_flux_error": 0.7894437263832425,
+        "coupled_flux_error": null
+      },
+      "reference": "ec9e99b8bef7e7ac1bcbd7371e17f4aaa3e549d80f39ccdf64e0dcde00dc737e",
+      "record": "b8028a16d7cd440c3bc35da7b49ddc205a379fb64ebe52d845bd385d3b57b07f",
+      "raw": 0.2040557355211422,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g015_none",
+      "set": "heldout",
+      "group": "heldout_g015",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.18526532254450498,
+      "by_time": {
+        "9.296930584549322": 0.279010128465598,
+        "18.593861169098645": 0.13203104210317368,
+        "37.18772233819729": 0.14475479706474328
+      },
+      "wall_s": 20.00933575630188,
+      "diagnostics": {
+        "density_error": 0.0375562037454251,
+        "heat_flux_error": 1.5253919713247728,
+        "coupled_flux_error": null
+      },
+      "reference": "b67c63b5ac7de40769e0c3f4fab6602f7b8a8576fc8373793d9bd32c95fc5626",
+      "record": "727f51a7b0c73b176bf3189d4da1aae11c022f15185a1e4b3fd7f25f983732bf",
+      "raw": 0.18526532254450498,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g015_poisson",
+      "set": "heldout",
+      "group": "heldout_g015",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.23341494375732275,
+      "by_time": {
+        "2.8653165904421387": 0.2869672434654377,
+        "5.730633180884277": 0.26970194774623324,
+        "11.461266361768555": 0.14357564006029722
+      },
+      "wall_s": 20.264673709869385,
+      "diagnostics": {
+        "density_error": 0.006341786521211812,
+        "heat_flux_error": 1.7946676105142323,
+        "coupled_flux_error": null
+      },
+      "reference": "c20e45c6c6f184974b731f3a5ae0dcbc2fed4bcff34bf14bb981463b152cf130",
+      "record": "5595edf44d2fd15bfcd0a96c85f0b60cf047ea8300ee2cfbd026871e14db5604",
+      "raw": 0.23341494375732275,
+      "floor": 0.005,
+      "replay": null
+    }
+  ]
+}

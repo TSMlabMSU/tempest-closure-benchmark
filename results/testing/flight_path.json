@@ -1,0 +1,765 @@
+{
+  "command": "judge: the testing-set draw",
+  "entry": "entries/flight_path/constant_rate.py:FlightPathConstantRate",
+  "solver_files": {
+    "moments3.py": "5920ff2813081c7892d6d1c7709452caedccf0d0dbaed9957ce7f271a7d31751"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1"
+  },
+  "time_utc": "2026-12-09T16:09:33Z",
+  "set": "heldout",
+  "label": "held-out score",
+  "overall": 0.07071067811865477,
+  "completion": 0.5,
+  "worst": {
+    "name": "heldout_g001_none",
+    "error": 1.0
+  },
+  "by_regime": {
+    "collisional": 0.07071067811865477,
+    "mildly nonlocal": 0.0949117545579685,
+    "nonlocal": 0.30807751387916726,
+    "strongly nonlocal": 0.014426999059072137
+  },
+  "cost": {
+    "ratio": 1.3427366531570506,
+    "cases": [
+      "heldout_g000_none",
+      "heldout_g000_poisson",
+      "heldout_g001_none",
+      "heldout_g001_poisson"
+    ]
+  },
+  "checks": {
+    "uniform_state_zero_flux": {
+      "state": "failed",
+      "detail": "largest inf (limit 1e-10), on heldout_g015_poisson"
+    },
+    "mirror_symmetry": {
+      "state": "failed",
+      "detail": "largest inf (limit 1e-08), on heldout_g015_poisson"
+    },
+    "runs_to_the_end": {
+      "state": "failed",
+      "detail": "did not finish: heldout_g001_none, heldout_g001_poisson, heldout_g002_none, heldout_g002_poisson, heldout_g005_none, heldout_g005_poisson, heldout_g007_none, heldout_g007_poisson, heldout_g008_none, heldout_g008_poisson, heldout_g009_none, heldout_g009_poisson, heldout_g010_none, heldout_g010_poisson, heldout_g015_none, heldout_g015_poisson"
+    },
+    "no_reference_reads": {
+      "state": "ok",
+      "detail": "none"
+    },
+    "grid_doubling": {
+      "state": "not run",
+      "detail": "needs --grid-check"
+    }
+  },
+  "passed": false,
+  "cases": [
+    {
+      "name": "heldout_g000_none",
+      "set": "heldout",
+      "group": "heldout_g000",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "17.746217429942924": 0.0004528063320465245,
+        "35.49243485988585": 0.0008653839506277384,
+        "70.9848697197717": 0.0010593525409077773
+      },
+      "wall_s": 22.859730005264282,
+      "diagnostics": {
+        "density_error": 0.0000872000059983828,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "74cf9dc446bc275f12fb41bb7a4376060b44100265e5ac55493ca354acc244e8",
+      "record": "4da0de640affa4977bd2c24dd262483fe35fd4f91d6c13835fc9e28e7b126de0",
+      "raw": 0.0007925142745273467,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g000_poisson",
+      "set": "heldout",
+      "group": "heldout_g000",
+      "regime": "collisional",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "25.085452917421616": 0.0006234388736180234,
+        "50.17090583484323": 0.0007486170032626135,
+        "100.34181166968646": 0.0009235367506787215
+      },
+      "wall_s": 12.97043228149414,
+      "diagnostics": {
+        "density_error": 0.000007105938686437055,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "d23be4ae9ab5c590366b3af14e520e5f57a9e28636523c5f1f8772469fac3adf",
+      "record": "24760c0f4e757bdd37d3eefde6ade4654a7e083b1ed5530f2d6679756b8b817e",
+      "raw": 0.0007651975425197862,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g001_none",
+      "set": "heldout",
+      "group": "heldout_g001",
+      "regime": "collisional",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.00020003318786621094,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "faa762d5f2f3a8f5bdb2c4b7d509dde64596d0c8b562be7db0ceb55bfdf06359",
+      "record": "0ee46e642f98fd91871022d71bb2e7cf98e68d7656caa98cd793ff9d311204b3",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g001_poisson",
+      "set": "heldout",
+      "group": "heldout_g001",
+      "regime": "collisional",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.00015926361083984375,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "6c446d6658e4a2a3fa9a2e613d20a43b4427dbee1f9b9479c948f5ee31aea3bc",
+      "record": "c352477eadf5c26fb4a0144069d3a1e2cddbd2f41c255e795fac78e2f54ed9c1",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g002_none",
+      "set": "heldout",
+      "group": "heldout_g002",
+      "regime": "mildly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005199909210205078,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "f8f5f12d5c77202a29b894597584640e9e516f512ff83bc43c0314ceb492c9d4",
+      "record": "6d63f468c465ad0d733d6fedd7a13000edd79a62f6b57aec13473e822af0d377",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g002_poisson",
+      "set": "heldout",
+      "group": "heldout_g002",
+      "regime": "mildly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0006527900695800781,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "415c8cded02c1af2d4bb2d1f531d5a8705d697e396da8e6a06587358ac308f2d",
+      "record": "9b779d4df2fbd605d6a69e17b7a2eac5a03bbdd54b7197616f9df10980a0e66b",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g003_none",
+      "set": "heldout",
+      "group": "heldout_g003",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "13.317093875097513": 0.000365430346912525,
+        "26.634187750195025": 0.0014747981076563184,
+        "53.26837550039005": 0.0027784776874903126
+      },
+      "wall_s": 11.252807140350342,
+      "diagnostics": {
+        "density_error": 0.0002211597765730426,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "ecf2858e0b8bf48a71ea9f28d9089fe4a9d101146c1ec747ee8040885e157d1a",
+      "record": "1a8248e5c23c7af76a6e02fa5723bbce594fd8a6b08ed818eba06794dfed6d6f",
+      "raw": 0.0015395687140197188,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g003_poisson",
+      "set": "heldout",
+      "group": "heldout_g003",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "23.412596023523292": 0.0005277861913626094,
+        "46.825192047046585": 0.0007919200413432482,
+        "93.65038409409317": 0.0011543305792805266
+      },
+      "wall_s": 14.678531169891357,
+      "diagnostics": {
+        "density_error": 0.000007913351143839654,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "4c5b794d203349aa174ae182485b7a3cf6c6cd6f2ddca0d70793082c8c42a064",
+      "record": "8f687cd00d9dfb593176dad542990432e42c5dc8c93784c50467d86e0867cd45",
+      "raw": 0.0008246789373287947,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g004_none",
+      "set": "heldout",
+      "group": "heldout_g004",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "12.58669257351415": 0.00040402205702968477,
+        "25.1733851470283": 0.003005198728338035,
+        "50.3467702940566": 0.008625959584064091
+      },
+      "wall_s": 10.147372007369995,
+      "diagnostics": {
+        "density_error": 0.0005713540741027493,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "31fc5b5e03319a08eac9b674f4d238aeac289d9528e984d641c7860fb5167993",
+      "record": "38427be8d0398b8e953b1d234ffe51ae2f525b6d6ce90bd0fb29fc11bd91c73d",
+      "raw": 0.004011726789810603,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g004_poisson",
+      "set": "heldout",
+      "group": "heldout_g004",
+      "regime": "mildly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "7.048094401875036": 0.0003980946415871778,
+        "14.096188803750072": 0.0011469581165337271,
+        "28.192377607500145": 0.0023168393407409908
+      },
+      "wall_s": 26.25799584388733,
+      "diagnostics": {
+        "density_error": 0.000035185065024072873,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "7f2b4b37cc51309e7571f02783d08948bc7c6af616021705fd009ab557fbee42",
+      "record": "2650f73ee324ab1f1b1d133f3e5fca3855979f7ac94cd1d1072f05d6bf39c31b",
+      "raw": 0.0012872973662872986,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g005_none",
+      "set": "heldout",
+      "group": "heldout_g005",
+      "regime": "mildly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0004603862762451172,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "76cc369ab7c89d740ed6f185bb4cd563544211374e040edf3ac518f458b30330",
+      "record": "d849a050835c4a5d5bd5d9c39752acfe696f6d7b9eeef842666b814f052193fb",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g005_poisson",
+      "set": "heldout",
+      "group": "heldout_g005",
+      "regime": "mildly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0008769035339355469,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "bf4781586d4086319d69c9dee0cc22af36daed1cb5738b170d03ee38af94397c",
+      "record": "6fb8ad5fcaadc3cd56c4aa9679df99009c29c7b999418182f9ff5ab260307cd4",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g006_none",
+      "set": "heldout",
+      "group": "heldout_g006",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "9.984670653608875": 0.0004109450631692939,
+        "19.96934130721775": 0.0006567085097675387,
+        "39.9386826144355": 0.0024051083388555187
+      },
+      "wall_s": 3.626011848449707,
+      "diagnostics": {
+        "density_error": 0.000031321506481750834,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "c800d1c509d88d49746bbc4eb95f000ffb399f788762702c8973e234243727ab",
+      "record": "5a1677aabf007f273a784e3ab2378500c950796d836e62524369555d5f1d7b7a",
+      "raw": 0.0011575873039307838,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g006_poisson",
+      "set": "heldout",
+      "group": "heldout_g006",
+      "regime": "nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "6.517487524799177": 0.000642228484624384,
+        "13.034975049598353": 0.0011423441847269679,
+        "26.069950099196706": 0.0009507139162818844
+      },
+      "wall_s": 12.310027360916138,
+      "diagnostics": {
+        "density_error": 0.000006868846516813488,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "2ba295a845fa1c1f516ac106be77ab963900964182d46c362ed6a2a64cfe433c",
+      "record": "3698115cbee5dd3ea6823d1901e6f6f38e67c012217c0c75e7a0d66692ffa550",
+      "raw": 0.0009117621952110787,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g007_none",
+      "set": "heldout",
+      "group": "heldout_g007",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005617141723632812,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "36229d501a5473e6f455602b9cf5d5c1310d699a80ac47cefbc833249eafd2a5",
+      "record": "1393dbd761a107ee31c0adc97c1ceb0d19d750dc8c6a0389fa0abd20dadf75ec",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g007_poisson",
+      "set": "heldout",
+      "group": "heldout_g007",
+      "regime": "mildly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0008814334869384766,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "c14b933318a752e33f8c49a14a2fc62153c66186f41aa6e8e38254142102352c",
+      "record": "83651791e60d17c2484cfe4b7abe88c6383ed41afa92c8237c191be85ecf125a",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g008_none",
+      "set": "heldout",
+      "group": "heldout_g008",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005583763122558594,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "e718d85d6cd01d63c913776fb6efaa9b805c1b16347164b2d013d19bc412ba00",
+      "record": "7399a90550530b9c57e0d94acec70f46e4642c98717b6cea0f6f6789c4ff3ff6",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g008_poisson",
+      "set": "heldout",
+      "group": "heldout_g008",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0008141994476318359,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "24653cc4841220526148b545886880e452b8b64cc97ae353dd4a50ba6ad85896",
+      "record": "6eda215203053986b6168a3991db54712c85d66e9474907e08149e1246df87f0",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g009_none",
+      "set": "heldout",
+      "group": "heldout_g009",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005202293395996094,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "2fadf3c2082f28179217ea1f521c243b2916cf456951a705cde0b1af14f527a2",
+      "record": "f97e0dd839c544364100ee8e66917a75cb1bf703f51c92ed53c9f762c2b5a25d",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g009_poisson",
+      "set": "heldout",
+      "group": "heldout_g009",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0008461475372314453,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "4f844edf500715d880f1a563097d079fc25dc89eb94ee1929c0485fa3c0bd134",
+      "record": "c80d92656fd7a8ce94f1d125008ac61b1e5bc0ec8a52e83a75758f3227c7599c",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g010_none",
+      "set": "heldout",
+      "group": "heldout_g010",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005693435668945312,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "44cbbcc7fb9acfe308676c90e95f175b29a00fdf8b094f29739a3a7ce72539b2",
+      "record": "fa3916587a1d2aeb01a1ef99effc5753e4fcdac0e65493a4fc2672041570209d",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g010_poisson",
+      "set": "heldout",
+      "group": "heldout_g010",
+      "regime": "nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0009179115295410156,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "5986e4684510b038612e018ce5c47a33ceb16f8dba6b88b67414576b34fe4d4c",
+      "record": "28ee7fc8904e0e7f38ec871380fa52f512b65fc17aeeb419f4ffde21db096ba7",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g011_none",
+      "set": "heldout",
+      "group": "heldout_g011",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "9.138907576708394": 0.0004958298559262136,
+        "18.27781515341679": 0.0007012328446450922,
+        "36.55563030683358": 0.0014294892704993481
+      },
+      "wall_s": 3.9181041717529297,
+      "diagnostics": {
+        "density_error": 0.00004846031021377329,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "bfd078bf5b568f0f1c35a36a3dd6571516a69c1e46af4f1cff1d4b58a2d6c1a6",
+      "record": "fd3dd2bbee2d7143d722feff9575fb26706d4c73573f448ffe55576767494131",
+      "raw": 0.000875517323690218,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g011_poisson",
+      "set": "heldout",
+      "group": "heldout_g011",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "5.341424363227878": 0.0006524237664437191,
+        "10.682848726455756": 0.0011502742089437858,
+        "21.365697452911512": 0.002353635947853688
+      },
+      "wall_s": 12.75811243057251,
+      "diagnostics": {
+        "density_error": 0.000013149351087945512,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "f0effa9f370b8a7fc9254891b4d0e6083cac8b12c60be566f47a7c7c218b319c",
+      "record": "1ebdea140a2e340786150c4b5330d05aad86748b40bcd635955f36c86d23946c",
+      "raw": 0.0013854446410803978,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g012_none",
+      "set": "heldout",
+      "group": "heldout_g012",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "8.96938253706564": 0.000755383932327612,
+        "17.93876507413128": 0.000875977654703174,
+        "35.87753014826256": 0.003529184646660407
+      },
+      "wall_s": 5.174344539642334,
+      "diagnostics": {
+        "density_error": 0.00006836851837803755,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "63a57ea128edd5e800f74f1114ae9ee30fdf4f1b26a36405ec65e3e78625b0d6",
+      "record": "332977e327caf012f4fd378d26bb5685b01e630f3693a0b86dddb829203c5c40",
+      "raw": 0.0017201820778970645,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g012_poisson",
+      "set": "heldout",
+      "group": "heldout_g012",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "8.921926376280002": 0.0007910899300931176,
+        "17.843852752560004": 0.0009352960812046382,
+        "35.68770550512001": 0.0050895663757290965
+      },
+      "wall_s": 13.562569618225098,
+      "diagnostics": {
+        "density_error": 0.0000065745883015386845,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "de000b3411fd896dd4ee5bb8407c2c2f6b75e9f71c2cd5dacac4f39ceb0d9908",
+      "record": "ff635cb7efe3a86163a6e86820189a79e087048b8f9e937b08d40524a12ea2e4",
+      "raw": 0.002271984129008951,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g013_none",
+      "set": "heldout",
+      "group": "heldout_g013",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "9.129525081663987": 0.0003614761043047408,
+        "18.259050163327974": 0.0008470012548021014,
+        "36.51810032665595": 0.002716517459296654
+      },
+      "wall_s": 4.365244626998901,
+      "diagnostics": {
+        "density_error": 0.00007992311972243318,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "89debf50d8f06a1eb2a6d74c9e978987dd8687b934c5aa652f14db4ab31bca79",
+      "record": "b03ff13cffd6dd8dad36ac661dcc623db99855c589e62fb84b5edb80a9a5125c",
+      "raw": 0.0013083316061344987,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g013_poisson",
+      "set": "heldout",
+      "group": "heldout_g013",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "5.987519615494317": 0.000642573215179978,
+        "11.975039230988633": 0.0011658043868744991,
+        "23.950078461977267": 0.00165377148418225
+      },
+      "wall_s": 13.358372688293457,
+      "diagnostics": {
+        "density_error": 0.000012703305067719584,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "66c9368e6091edad79ab8a5f23b9f5f606dddc2f5dd8080c1dfccfdc2ddc5066",
+      "record": "744b257fd9fccb8ead892c50f4deb33b6a9cb29bb69869ac9220c4bdb9b08052",
+      "raw": 0.0011540496954122424,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g014_none",
+      "set": "heldout",
+      "group": "heldout_g014",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "9.189810368747727": 0.0004126417646288254,
+        "18.379620737495454": 0.0009246013958245293,
+        "36.75924147499091": 0.0026188321985541486
+      },
+      "wall_s": 6.262925386428833,
+      "diagnostics": {
+        "density_error": 0.00016068750002002174,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "41401f4dafc626ec1f86c0d749dc3918d8088998715f69426c1c70822acb5ecd",
+      "record": "96d53521fe2c0c6ba0a8d629b5515af64093b1c765d333f3a54e82384f8465ef",
+      "raw": 0.0013186917863358344,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g014_poisson",
+      "set": "heldout",
+      "group": "heldout_g014",
+      "regime": "strongly nonlocal",
+      "status": "ok",
+      "error": 0.005,
+      "by_time": {
+        "3.8032564949075116": 0.0005354541867987455,
+        "7.606512989815023": 0.0009094793665521563,
+        "15.213025979630046": 0.001331943454462734
+      },
+      "wall_s": 17.201491355895996,
+      "diagnostics": {
+        "density_error": 0.0000460452175415059,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "ec9e99b8bef7e7ac1bcbd7371e17f4aaa3e549d80f39ccdf64e0dcde00dc737e",
+      "record": "b8028a16d7cd440c3bc35da7b49ddc205a379fb64ebe52d845bd385d3b57b07f",
+      "raw": 0.0009256256692712119,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g015_none",
+      "set": "heldout",
+      "group": "heldout_g015",
+      "regime": "strongly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0003745555877685547,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "b67c63b5ac7de40769e0c3f4fab6602f7b8a8576fc8373793d9bd32c95fc5626",
+      "record": "727f51a7b0c73b176bf3189d4da1aae11c022f15185a1e4b3fd7f25f983732bf",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    },
+    {
+      "name": "heldout_g015_poisson",
+      "set": "heldout",
+      "group": "heldout_g015",
+      "regime": "strongly nonlocal",
+      "status": "failed at t=0.0 (NotImplementedError: flightpath: constant collision rate only (FlightPath of closure.py runs the Coulomb law))",
+      "error": 1.0,
+      "by_time": {},
+      "wall_s": 0.0005509853363037109,
+      "diagnostics": {
+        "density_error": null,
+        "heat_flux_error": null,
+        "coupled_flux_error": null
+      },
+      "reference": "c20e45c6c6f184974b731f3a5ae0dcbc2fed4bcff34bf14bb981463b152cf130",
+      "record": "5595edf44d2fd15bfcd0a96c85f0b60cf047ea8300ee2cfbd026871e14db5604",
+      "raw": null,
+      "floor": 0.005,
+      "replay": null
+    }
+  ]
+}

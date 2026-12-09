@@ -1,0 +1,99 @@
+{
+  "name": "check_g06_poisson",
+  "set": "check",
+  "group": "check_g06",
+  "grid": {
+    "shape": [
+      512
+    ]
+  },
+  "score_times": [
+    12.716272763247936,
+    25.432545526495872,
+    50.865091052991744
+  ],
+  "scored": {
+    "quantity": "T",
+    "scale": {
+      "guard_fraction": 0.05,
+      "excursion": 1.2673880201037404
+    },
+    "floor": 0.005,
+    "cost_reference": "closures.py:Fourier"
+  },
+  "checksums": {
+    "reference": "76a60912b43ec522eaad708cd9b1b08c89f55a237a70627f47ffa0a858c9ef6c",
+    "code": {
+      "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+      "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+      "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+    }
+  },
+  "problem": {
+    "family": "hotspot",
+    "regime": "nonlocal",
+    "L": 761.0738345663182,
+    "nu0": 0.0099672090781997,
+    "nu_model": "const",
+    "field": "poisson",
+    "profile": {
+      "kind": "raised_cos_spot",
+      "shape": "one_spot",
+      "w": 62.82829030566304,
+      "Tc": 0.13818072524570277,
+      "Th": 1.0,
+      "H0": 0.014139000694522189,
+      "n_mean": 1.0,
+      "density_profile": "uniform",
+      "density_amp": 0.0
+    },
+    "units": {
+      "x": "lambda_D",
+      "t": "1/omega_p",
+      "v": "sqrt(T0/m)",
+      "n": "n0",
+      "T": "T0"
+    },
+    "ratios": {
+      "K0": 1.5968759855134542,
+      "C": 7.236899344838969,
+      "H_dim": 1.4383631154503693,
+      "W_D": 62.82829030566304,
+      "max_local_knudsen": 2.5498738611212355
+    },
+    "discrete": {
+      "field": "poisson",
+      "shape": "one_spot",
+      "nu_model": "const",
+      "density_profile": "uniform",
+      "heating_regime": "heated"
+    },
+    "raw_params": {
+      "w": 62.82829030566304,
+      "Tc": 0.13818072524570277,
+      "Th": 1.0,
+      "H0": 0.014139000694522189,
+      "n_mean": 1.0,
+      "t_esc": 50.865091052991744
+    },
+    "kinetic_grid": {
+      "Nx": 512,
+      "Nv": 384,
+      "vmax": 10.149918306458337,
+      "dt": 0.04986773632646249,
+      "steps_per_quarter": 255,
+      "refinement_level": 0
+    },
+    "cell": [
+      2,
+      3,
+      3
+    ],
+    "u_norm": [
+      0.6016355949200602,
+      0.8534880074593202,
+      0.9589087436335796
+    ],
+    "replay_error": 0.00045764
+  }
+}

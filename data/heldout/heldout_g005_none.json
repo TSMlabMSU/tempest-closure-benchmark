@@ -1,0 +1,98 @@
+{
+  "name": "heldout_g005_none",
+  "set": "heldout",
+  "group": "heldout_g005",
+  "grid": {
+    "shape": [
+      384
+    ]
+  },
+  "score_times": [
+    10.394778067195709,
+    20.789556134391418,
+    41.579112268782836
+  ],
+  "scored": {
+    "quantity": "T",
+    "scale": {
+      "guard_fraction": 0.05,
+      "excursion": 0.23656906784982112
+    },
+    "floor": 0.005,
+    "cost_reference": "closures.py:Fourier"
+  },
+  "checksums": {
+    "reference": "76cc369ab7c89d740ed6f185bb4cd563544211374e040edf3ac518f458b30330",
+    "code": {
+      "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+      "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+      "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+    }
+  },
+  "problem": {
+    "family": "hotspot",
+    "regime": "mildly nonlocal",
+    "L": 532.6328981502627,
+    "nu0": 0.015037970900075063,
+    "nu_model": "coulomb",
+    "field": "none",
+    "profile": {
+      "kind": "raised_cos_spot",
+      "shape": "two_spots",
+      "w": 50.0,
+      "Tc": 0.7634309287419128,
+      "Th": 1.0,
+      "H0": 0.0,
+      "n_mean": 1.0,
+      "density_profile": "uniform",
+      "density_amp": 0.0
+    },
+    "units": {
+      "x": "lambda_D",
+      "t": "1/omega_p",
+      "v": "sqrt(T0/m)",
+      "n": "n0",
+      "T": "T0"
+    },
+    "ratios": {
+      "K0": 1.3299666645784085,
+      "C": 1.3098761948876483,
+      "H_dim": 0.0,
+      "W_D": null,
+      "max_local_knudsen": 0.41063992782049896
+    },
+    "discrete": {
+      "field": "none",
+      "shape": "two_spots",
+      "nu_model": "coulomb",
+      "density_profile": "uniform",
+      "heating_regime": "unheated"
+    },
+    "raw_params": {
+      "w": 50.0,
+      "Tc": 0.7634309287419128,
+      "Th": 1.0,
+      "H0": 0.0,
+      "n_mean": 1.0,
+      "t_esc": 41.579112268782836
+    },
+    "kinetic_grid": {
+      "Nx": 384,
+      "Nv": 128,
+      "vmax": 6.5,
+      "dt": 0.09994978910765105,
+      "steps_per_quarter": 104,
+      "refinement_level": 0
+    },
+    "cell": [
+      2,
+      0,
+      0
+    ],
+    "u_norm": [
+      0.5619203777876465,
+      0.07911223209206007,
+      0.0
+    ]
+  }
+}

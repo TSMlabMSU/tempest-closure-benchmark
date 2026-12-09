@@ -1,0 +1,99 @@
+{
+  "name": "train_g17_none",
+  "set": "train",
+  "group": "train_g17",
+  "grid": {
+    "shape": [
+      320
+    ]
+  },
+  "score_times": [
+    9.107682534807084,
+    18.21536506961417,
+    36.43073013922834
+  ],
+  "scored": {
+    "quantity": "T",
+    "scale": {
+      "guard_fraction": 0.05,
+      "excursion": 0.614278716174268
+    },
+    "floor": 0.005,
+    "cost_reference": "closures.py:Fourier"
+  },
+  "checksums": {
+    "reference": "8ba0763e5a1d76b86b49ec6214e79e7bdc8829b05fab5cc766ba2d5c544b44b4",
+    "code": {
+      "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+      "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+      "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+    }
+  },
+  "problem": {
+    "family": "hotspot",
+    "regime": "strongly nonlocal",
+    "L": 421.2572943658218,
+    "nu0": 0.0032702403182362024,
+    "nu_model": "const",
+    "field": "none",
+    "profile": {
+      "kind": "raised_cos_spot",
+      "shape": "one_spot",
+      "w": 50.0,
+      "Tc": 0.3857212837854655,
+      "Th": 1.0,
+      "H0": 0.002951342790579452,
+      "n_mean": 1.0,
+      "density_profile": "varying",
+      "density_amp": -0.3
+    },
+    "units": {
+      "x": "lambda_D",
+      "t": "1/omega_p",
+      "v": "sqrt(T0/m)",
+      "n": "n0",
+      "T": "T0"
+    },
+    "ratios": {
+      "K0": 6.115758492876438,
+      "C": 2.5925455556561676,
+      "H_dim": 0.21503914550391423,
+      "W_D": null,
+      "max_local_knudsen": 6.298600588504861
+    },
+    "discrete": {
+      "field": "none",
+      "shape": "one_spot",
+      "nu_model": "const",
+      "density_profile": "varying",
+      "heating_regime": "heated"
+    },
+    "raw_params": {
+      "w": 50.0,
+      "Tc": 0.3857212837854655,
+      "Th": 1.0,
+      "H0": 0.002951342790579452,
+      "n_mean": 1.0,
+      "t_esc": 36.43073013922834
+    },
+    "kinetic_grid": {
+      "Nx": 320,
+      "Nv": 192,
+      "vmax": 7.164872915658754,
+      "dt": 0.09107682534807085,
+      "steps_per_quarter": 100,
+      "refinement_level": 0
+    },
+    "cell": [
+      3,
+      1,
+      1
+    ],
+    "u_norm": [
+      0.8932251635432937,
+      0.3884110892280581,
+      0.1433594303359428
+    ],
+    "replay_error": 0.0003339
+  }
+}

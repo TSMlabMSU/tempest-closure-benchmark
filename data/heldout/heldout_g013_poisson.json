@@ -1,0 +1,98 @@
+{
+  "name": "heldout_g013_poisson",
+  "set": "heldout",
+  "group": "heldout_g013",
+  "grid": {
+    "shape": [
+      320
+    ]
+  },
+  "score_times": [
+    5.987519615494317,
+    11.975039230988633,
+    23.950078461977267
+  ],
+  "scored": {
+    "quantity": "T",
+    "scale": {
+      "guard_fraction": 0.05,
+      "excursion": 0.7707197345222632
+    },
+    "floor": 0.005,
+    "cost_reference": "closures.py:Fourier"
+  },
+  "checksums": {
+    "reference": "66c9368e6091edad79ab8a5f23b9f5f606dddc2f5dd8080c1dfccfdc2ddc5066",
+    "code": {
+      "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+      "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+      "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+    }
+  },
+  "problem": {
+    "family": "hotspot",
+    "regime": "strongly nonlocal",
+    "L": 257.18475788808666,
+    "nu0": 0.005290828122005189,
+    "nu_model": "const",
+    "field": "poisson",
+    "profile": {
+      "kind": "raised_cos_spot",
+      "shape": "one_spot",
+      "w": 32.79206509613425,
+      "Tc": 0.22928026203321095,
+      "Th": 1.0,
+      "H0": 0.0,
+      "n_mean": 1.0,
+      "density_profile": "uniform",
+      "density_amp": 0.0
+    },
+    "units": {
+      "x": "lambda_D",
+      "t": "1/omega_p",
+      "v": "sqrt(T0/m)",
+      "n": "n0",
+      "T": "T0"
+    },
+    "ratios": {
+      "K0": 5.7637824367473485,
+      "C": 4.361474429295407,
+      "H_dim": 0.0,
+      "W_D": 32.79206509613425,
+      "max_local_knudsen": 7.916989383221157
+    },
+    "discrete": {
+      "field": "poisson",
+      "shape": "one_spot",
+      "nu_model": "const",
+      "density_profile": "uniform",
+      "heating_regime": "unheated"
+    },
+    "raw_params": {
+      "w": 32.79206509613425,
+      "Tc": 0.22928026203321095,
+      "Th": 1.0,
+      "H0": 0.0,
+      "n_mean": 1.0,
+      "t_esc": 23.950078461977267
+    },
+    "kinetic_grid": {
+      "Nx": 320,
+      "Nv": 192,
+      "vmax": 6.5,
+      "dt": 0.04989599679578597,
+      "steps_per_quarter": 120,
+      "refinement_level": 0
+    },
+    "cell": [
+      3,
+      2,
+      0
+    ],
+    "u_norm": [
+      0.8803537896532675,
+      0.6240726898198334,
+      0.0
+    ]
+  }
+}

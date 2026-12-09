@@ -1,0 +1,2198 @@
+{
+  "protocol_version": "v2",
+  "seed": 20261205,
+  "family": "hotspot",
+  "d_min": 0.08,
+  "code_versions": {
+    "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+    "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+    "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+  },
+  "remake_commands": {
+    "train": "python -m closure_judge.cli_library library --production --only-set train --seed 20261205 --protocol docs/protocol_cells.json --data-dir data",
+    "check_single": "python -m closure_judge.cli_library library --remake-check data/manifest.json --case <NAME>",
+    "check_all": "python -m closure_judge.cli_library library --remake-check data/manifest.json --all"
+  },
+  "cases": [
+    {
+      "name": "train_g00_none",
+      "set": "train",
+      "group": "train_g00",
+      "cell": [
+        0,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.06708686313073571,
+        0.08341140059669923,
+        0.24406897222278476
+      ],
+      "ratios": {
+        "K0": 0.13619893958277263,
+        "C": 1.3223653592478224,
+        "H_dim": 0.3661034583341771,
+        "W_D": null,
+        "max_local_knudsen": 0.05009571572741177
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g00_none.json",
+      "reference_sha256": "6952d08e9de238d7090fe6b90c68e68110c28a53f8255c7ca4bf87d4071c3bd4"
+    },
+    {
+      "name": "train_g00_poisson",
+      "set": "train",
+      "group": "train_g00",
+      "cell": [
+        0,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.06708686313073564,
+        0.08341140059669923,
+        0.2440689722227848
+      ],
+      "ratios": {
+        "K0": 0.1361989395827726,
+        "C": 1.3223653592478224,
+        "H_dim": 0.36610345833417723,
+        "W_D": 40.10440939447061,
+        "max_local_knudsen": 0.05009512624447437
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g00_poisson.json",
+      "reference_sha256": "36f3e2e46488e850c1a9b1857ee0b8681866ec67adf334e59f6dac6f196b4ff4"
+    },
+    {
+      "name": "train_g01_none",
+      "set": "train",
+      "group": "train_g01",
+      "cell": [
+        0,
+        0,
+        2
+      ],
+      "u_norm": [
+        0.17895449246157824,
+        0.05424052935555012,
+        0.6326978858098306
+      ],
+      "ratios": {
+        "K0": 0.22798642308777992,
+        "C": 1.2399039780089234,
+        "H_dim": 0.9490468287147458,
+        "W_D": null,
+        "max_local_knudsen": 0.06571001916930426
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g01_none.json",
+      "reference_sha256": "d62ec6b8c736fbabc926a59576063ce1b9edaa66988ea9b254cfb9204522ebfc"
+    },
+    {
+      "name": "train_g01_poisson",
+      "set": "train",
+      "group": "train_g01",
+      "cell": [
+        0,
+        0,
+        2
+      ],
+      "u_norm": [
+        0.17895449246157819,
+        0.05424052935555012,
+        0.6326978858098307
+      ],
+      "ratios": {
+        "K0": 0.2279864230877799,
+        "C": 1.2399039780089234,
+        "H_dim": 0.949046828714746,
+        "W_D": 24.610923772339387,
+        "max_local_knudsen": 0.06571001916927514
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g01_poisson.json",
+      "reference_sha256": "c70d952bccf8a292aa6b8783e7c5ab661f444e9b7307cb4cd62c1f108ebd6cd2"
+    },
+    {
+      "name": "train_g02_none",
+      "set": "train",
+      "group": "train_g02",
+      "cell": [
+        0,
+        0,
+        3
+      ],
+      "u_norm": [
+        0.18389760449352152,
+        0.11518125441330275,
+        0.8390191931693586
+      ],
+      "ratios": {
+        "K0": 0.23323579824777968,
+        "C": 1.4184246766338644,
+        "H_dim": 1.2585287897540378,
+        "W_D": null,
+        "max_local_knudsen": 0.10490479815709101
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g02_none.json",
+      "reference_sha256": "f336e3d4ba2117f21133bcae374ca5895a080e2c53b393ab6d6d5995dfe06112"
+    },
+    {
+      "name": "train_g02_poisson",
+      "set": "train",
+      "group": "train_g02",
+      "cell": [
+        0,
+        0,
+        3
+      ],
+      "u_norm": [
+        0.1838976044935216,
+        0.11518125441330275,
+        0.8390191931693584
+      ],
+      "ratios": {
+        "K0": 0.23323579824777974,
+        "C": 1.4184246766338644,
+        "H_dim": 1.2585287897540376,
+        "W_D": 63.49535128731759,
+        "max_local_knudsen": 0.10490619754566312
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g02_poisson.json",
+      "reference_sha256": "13ee74e789412885981d8ad4e93db8288ee4c2fda1a047687e5c8faf614ff163"
+    },
+    {
+      "name": "train_g03_none",
+      "set": "train",
+      "group": "train_g03",
+      "cell": [
+        0,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.1924283203053321,
+        0.36726493979127134,
+        0.5257248920102652
+      ],
+      "ratios": {
+        "K0": 0.24258092100941628,
+        "C": 2.4743181618378247,
+        "H_dim": 0.7885873380153978,
+        "W_D": null,
+        "max_local_knudsen": 0.16555005517548135
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g03_none.json",
+      "reference_sha256": "d5b1d189944ffa72fba7d47b1e0f362af1645de8b76f4b10178df652a5a8ccbd"
+    },
+    {
+      "name": "train_g03_poisson",
+      "set": "train",
+      "group": "train_g03",
+      "cell": [
+        0,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.1924283203053321,
+        0.36726493979127134,
+        0.5257248920102654
+      ],
+      "ratios": {
+        "K0": 0.24258092100941628,
+        "C": 2.4743181618378247,
+        "H_dim": 0.788587338015398,
+        "W_D": 17.535447756209123,
+        "max_local_knudsen": 0.16554044946394025
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g03_poisson.json",
+      "reference_sha256": "8e5af6b1acda207ae074ca50ce8cc2bc4658a17fd45a482aadb53796b0505c10"
+    },
+    {
+      "name": "train_g04_none",
+      "set": "train",
+      "group": "train_g04",
+      "cell": [
+        1,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.417333785084296,
+        0.3343956607700081,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.683388348800872,
+        "C": 2.301159975333615,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 0.6358775502286099
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g04_none.json",
+      "reference_sha256": "ca01e29b8a19c309bcee724619501167b326ad1950eaf4f7b58d03ada278e09f"
+    },
+    {
+      "name": "train_g04_poisson",
+      "set": "train",
+      "group": "train_g04",
+      "cell": [
+        1,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.41733378508429597,
+        0.3343956607700081,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.6833883488008718,
+        "C": 2.301159975333615,
+        "H_dim": 0.0,
+        "W_D": 129.16587227354677,
+        "max_local_knudsen": 0.6358857764851144
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g04_poisson.json",
+      "reference_sha256": "e968c215ec2e327280222f03563853ac2f8c5ef7c81a7e9c8e1602a5ff3739e4"
+    },
+    {
+      "name": "train_g05_none",
+      "set": "train",
+      "group": "train_g05",
+      "cell": [
+        1,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.2929572951962962,
+        0.3164442784498694,
+        0.6516806250893491
+      ],
+      "ratios": {
+        "K0": 0.38540255583232563,
+        "C": 2.2117624735703987,
+        "H_dim": 0.9775209376340236,
+        "W_D": null,
+        "max_local_knudsen": 0.24583325635630918
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g05_none.json",
+      "reference_sha256": "16a1f5bae2088005c03bb08515148206e068325e6f4fb0c66ec5cb8e6cff7db8"
+    },
+    {
+      "name": "train_g05_poisson",
+      "set": "train",
+      "group": "train_g05",
+      "cell": [
+        1,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.2929572951962962,
+        0.3164442784498694,
+        0.6516806250893491
+      ],
+      "ratios": {
+        "K0": 0.38540255583232563,
+        "C": 2.2117624735703987,
+        "H_dim": 0.9775209376340237,
+        "W_D": 22.38242030682208,
+        "max_local_knudsen": 0.24583615349142007
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g05_poisson.json",
+      "reference_sha256": "e5c79d6de5c01a7631a341f95caf4f081906daea06cef3fe7f8a73e6169088a3"
+    },
+    {
+      "name": "train_g06_none",
+      "set": "train",
+      "group": "train_g06",
+      "cell": [
+        1,
+        1,
+        3
+      ],
+      "u_norm": [
+        0.3419071348360715,
+        0.33724649309729277,
+        0.9644576247907839
+      ],
+      "ratios": {
+        "K0": 0.48285226133614567,
+        "C": 2.31568584170854,
+        "H_dim": 1.4466864371861758,
+        "W_D": null,
+        "max_local_knudsen": 0.40617476536161934
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g06_none.json",
+      "reference_sha256": "c6f8ce33d610a1df9c2d94acfe432d1fc987f815e76cd1a7085a2776f90ae665"
+    },
+    {
+      "name": "train_g06_poisson",
+      "set": "train",
+      "group": "train_g06",
+      "cell": [
+        1,
+        1,
+        3
+      ],
+      "u_norm": [
+        0.34190713483607155,
+        0.33724649309729277,
+        0.9644576247907839
+      ],
+      "ratios": {
+        "K0": 0.4828522613361457,
+        "C": 2.31568584170854,
+        "H_dim": 1.4466864371861758,
+        "W_D": 36.60758032611806,
+        "max_local_knudsen": 0.31719816426128367
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g06_poisson.json",
+      "reference_sha256": "6e45ad1eb4e83e560bc15ce7b57ac64c343b97ab4502409088e8cf9dc70a5309"
+    },
+    {
+      "name": "train_g07_none",
+      "set": "train",
+      "group": "train_g07",
+      "cell": [
+        1,
+        2,
+        2
+      ],
+      "u_norm": [
+        0.34545885559279277,
+        0.6483979646058542,
+        0.5540465447063309
+      ],
+      "ratios": {
+        "K0": 0.4908148692138502,
+        "C": 4.6020540702691735,
+        "H_dim": 0.8310698170594962,
+        "W_D": null,
+        "max_local_knudsen": 0.5603088349364389
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g07_none.json",
+      "reference_sha256": "1b6ff9dab7bb45da96e2ff5720012c61c4f69a38d60b5716f613006f51984f69"
+    },
+    {
+      "name": "train_g07_poisson",
+      "set": "train",
+      "group": "train_g07",
+      "cell": [
+        1,
+        2,
+        2
+      ],
+      "u_norm": [
+        0.3454588555927928,
+        0.6483979646058542,
+        0.5540465447063309
+      ],
+      "ratios": {
+        "K0": 0.49081486921385026,
+        "C": 4.6020540702691735,
+        "H_dim": 0.8310698170594963,
+        "W_D": 113.17980913762143,
+        "max_local_knudsen": 0.41399276803317364
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g07_poisson.json",
+      "reference_sha256": "7241ce10bbf6be11954c84019c8107ac476a2536b98da7a5cc265a7372b530d7"
+    },
+    {
+      "name": "train_g08_none",
+      "set": "train",
+      "group": "train_g08",
+      "cell": [
+        1,
+        2,
+        3
+      ],
+      "u_norm": [
+        0.42445291627202403,
+        0.5412275014637746,
+        0.8302409374309495
+      ],
+      "ratios": {
+        "K0": 0.7061644210328464,
+        "C": 3.6325978959277134,
+        "H_dim": 1.2453614061464242,
+        "W_D": null,
+        "max_local_knudsen": 0.8905567428491021
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g08_none.json",
+      "reference_sha256": "88d5ebe70f4dc9abc3db30fffbae13412ffacb0db372bd7e8973bd05f1d3f755"
+    },
+    {
+      "name": "train_g08_poisson",
+      "set": "train",
+      "group": "train_g08",
+      "cell": [
+        1,
+        2,
+        3
+      ],
+      "u_norm": [
+        0.42445291627202403,
+        0.5412275014637746,
+        0.8302409374309495
+      ],
+      "ratios": {
+        "K0": 0.7061644210328464,
+        "C": 3.6325978959277134,
+        "H_dim": 1.2453614061464242,
+        "W_D": 57.769695861968714,
+        "max_local_knudsen": 0.8905601403104542
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g08_poisson.json",
+      "reference_sha256": "3f121058a2778c3bc2c5a77dbe205a8e99b39fb8f7116a93aa14b38e190e8a43"
+    },
+    {
+      "name": "train_g09_none",
+      "set": "train",
+      "group": "train_g09",
+      "cell": [
+        1,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.38945960290639786,
+        0.9800529732047143,
+        0.864637459792308
+      ],
+      "ratios": {
+        "K0": 0.6010619082342419,
+        "C": 9.56926615930242,
+        "H_dim": 1.296956189688462,
+        "W_D": null,
+        "max_local_knudsen": 0.5178237357211125
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g09_none.json",
+      "reference_sha256": "41b8d76e3e9481de3e2821308aafe3dfd0bfc17e8a4746618b5097a405c5376c"
+    },
+    {
+      "name": "train_g09_poisson",
+      "set": "train",
+      "group": "train_g09",
+      "cell": [
+        1,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.3894596029063978,
+        0.9800529732047143,
+        0.864637459792308
+      ],
+      "ratios": {
+        "K0": 0.6010619082342418,
+        "C": 9.56926615930242,
+        "H_dim": 1.296956189688462,
+        "W_D": 78.58105627228916,
+        "max_local_knudsen": 0.5603913033154467
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g09_poisson.json",
+      "reference_sha256": "ac0ce28c6cb6c97e45a9d5d808432bbe7ceb664f3c9a06043ed150771b58d6e3"
+    },
+    {
+      "name": "train_g10_none",
+      "set": "train",
+      "group": "train_g10",
+      "cell": [
+        2,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.5981845739087359,
+        0.02189628730952168,
+        0.3021086746039872
+      ],
+      "ratios": {
+        "K0": 1.5716981711525682,
+        "C": 1.1544699322035752,
+        "H_dim": 0.45316301190598085,
+        "W_D": null,
+        "max_local_knudsen": 0.3093043475800818
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g10_none.json",
+      "reference_sha256": "67e37182ce8f8b1aded4bf49ec07e712b37cce57e1ae3d4ad7938e54e43b46fc"
+    },
+    {
+      "name": "train_g10_poisson",
+      "set": "train",
+      "group": "train_g10",
+      "cell": [
+        2,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.5981845739087359,
+        0.02189628730952168,
+        0.30210867460398727
+      ],
+      "ratios": {
+        "K0": 1.5716981711525682,
+        "C": 1.1544699322035752,
+        "H_dim": 0.4531630119059809,
+        "W_D": 15.274135099151312,
+        "max_local_knudsen": 0.3093043475801112
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g10_poisson.json",
+      "reference_sha256": "95d5a9db4620e773442c2e40d0cc94410923c0954b562c9397e57810ff05df93"
+    },
+    {
+      "name": "train_g11_none",
+      "set": "train",
+      "group": "train_g11",
+      "cell": [
+        2,
+        0,
+        3
+      ],
+      "u_norm": [
+        0.63134642758856,
+        0.009888570706133522,
+        0.9967748965114304
+      ],
+      "ratios": {
+        "K0": 1.8310190180997887,
+        "C": 1.1242734152038696,
+        "H_dim": 1.4951623447671456,
+        "W_D": null,
+        "max_local_knudsen": 0.2960494401798531
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g11_none.json",
+      "reference_sha256": "6da56dc44b67e0af642f5c11690d84d3b49da2dc13e1129245d30f164148cffc"
+    },
+    {
+      "name": "train_g11_poisson",
+      "set": "train",
+      "group": "train_g11",
+      "cell": [
+        2,
+        0,
+        3
+      ],
+      "u_norm": [
+        0.63134642758856,
+        0.009888570706133522,
+        0.9967748965114303
+      ],
+      "ratios": {
+        "K0": 1.8310190180997887,
+        "C": 1.1242734152038696,
+        "H_dim": 1.4951623447671454,
+        "W_D": 85.67333744919236,
+        "max_local_knudsen": 0.2960494401797917
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g11_poisson.json",
+      "reference_sha256": "d3275ac091f303869b8183da90d50da4e6657852eadd7bca7a87ef018d609722"
+    },
+    {
+      "name": "train_g12_none",
+      "set": "train",
+      "group": "train_g12",
+      "cell": [
+        2,
+        2,
+        3
+      ],
+      "u_norm": [
+        0.5573072399683601,
+        0.6114356460080399,
+        0.9779060551326749
+      ],
+      "ratios": {
+        "K0": 1.3020104800448253,
+        "C": 4.241498990532323,
+        "H_dim": 1.4668590826990124,
+        "W_D": null,
+        "max_local_knudsen": 1.0787156669477649
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g12_none.json",
+      "reference_sha256": "41b77ae2aec148338452f0f335b600e67d9420415a43e173ce01cb440c4e5e8e"
+    },
+    {
+      "name": "train_g12_poisson",
+      "set": "train",
+      "group": "train_g12",
+      "cell": [
+        2,
+        2,
+        3
+      ],
+      "u_norm": [
+        0.5573072399683601,
+        0.6114356460080399,
+        0.9779060551326748
+      ],
+      "ratios": {
+        "K0": 1.3020104800448251,
+        "C": 4.241498990532323,
+        "H_dim": 1.4668590826990122,
+        "W_D": 24.564114342941437,
+        "max_local_knudsen": 1.0787156669479205
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g12_poisson.json",
+      "reference_sha256": "306313d020a076830e84089f9a07654250db4a7edcd11d3d4f90dd70c27a277c"
+    },
+    {
+      "name": "train_g13_none",
+      "set": "train",
+      "group": "train_g13",
+      "cell": [
+        2,
+        3,
+        0
+      ],
+      "u_norm": [
+        0.6662298301575618,
+        0.8361617844063375,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.1501049563681165,
+        "C": 6.965358725268768,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 3.4159504079197593
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g13_none.json",
+      "reference_sha256": "dbce3ae945150bcb69485f11333c8ccc19b7e96a2a4011b05e2178b02a6c4cbb"
+    },
+    {
+      "name": "train_g13_poisson",
+      "set": "train",
+      "group": "train_g13",
+      "cell": [
+        2,
+        3,
+        0
+      ],
+      "u_norm": [
+        0.6662298301575618,
+        0.8361617844063375,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.1501049563681165,
+        "C": 6.965358725268768,
+        "H_dim": 0.0,
+        "W_D": 71.90302808792316,
+        "max_local_knudsen": 3.4159504079195333
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g13_poisson.json",
+      "reference_sha256": "28ff40432d5b443a6202b693a9bc390c10556bc3a405e87d9445f686341937e1"
+    },
+    {
+      "name": "train_g14_none",
+      "set": "train",
+      "group": "train_g14",
+      "cell": [
+        2,
+        3,
+        1
+      ],
+      "u_norm": [
+        0.5759460171897194,
+        0.9392455716672301,
+        0.1374423035540777
+      ],
+      "ratios": {
+        "K0": 1.4187047877954584,
+        "C": 8.74501100995646,
+        "H_dim": 0.20616345533111655,
+        "W_D": null,
+        "max_local_knudsen": 1.6481652183039364
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g14_none.json",
+      "reference_sha256": "ae4d86cb3ac06104af7e3a4698d38e34a1d157d0bf3481303555f2ad188001dc"
+    },
+    {
+      "name": "train_g14_poisson",
+      "set": "train",
+      "group": "train_g14",
+      "cell": [
+        2,
+        3,
+        1
+      ],
+      "u_norm": [
+        0.5759460171897194,
+        0.9392455716672301,
+        0.13744230355407772
+      ],
+      "ratios": {
+        "K0": 1.4187047877954584,
+        "C": 8.74501100995646,
+        "H_dim": 0.20616345533111657,
+        "W_D": 97.13057729873897,
+        "max_local_knudsen": 1.3124860742891051
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g14_poisson.json",
+      "reference_sha256": "af69f2afc0eec0e121c8509f79e44dc2659a295e2dab37b6bbe545c194401961"
+    },
+    {
+      "name": "train_g15_none",
+      "set": "train",
+      "group": "train_g15",
+      "cell": [
+        2,
+        3,
+        2
+      ],
+      "u_norm": [
+        0.5478612713221624,
+        0.8502842686177501,
+        0.6690170674575059
+      ],
+      "ratios": {
+        "K0": 1.2465868538791007,
+        "C": 7.185903897326601,
+        "H_dim": 1.0035256011862588,
+        "W_D": null,
+        "max_local_knudsen": 1.1291202162234126
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g15_none.json",
+      "reference_sha256": "48f85f9de6ad7fbd76a550fa1a5374924c1d7a475222b2d9506daea93fcce504"
+    },
+    {
+      "name": "train_g15_poisson",
+      "set": "train",
+      "group": "train_g15",
+      "cell": [
+        2,
+        3,
+        2
+      ],
+      "u_norm": [
+        0.5478612713221624,
+        0.8502842686177501,
+        0.6690170674575059
+      ],
+      "ratios": {
+        "K0": 1.246586853879101,
+        "C": 7.185903897326601,
+        "H_dim": 1.0035256011862588,
+        "W_D": 38.75618317257559,
+        "max_local_knudsen": 1.1291202162229024
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g15_poisson.json",
+      "reference_sha256": "1be9b050d613eb8b28ea0ec3df715f8c62ad0d4df700bd920afb0c4d194ab222"
+    },
+    {
+      "name": "train_g16_none",
+      "set": "train",
+      "group": "train_g16",
+      "cell": [
+        3,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.9663467974386513,
+        0.03536226047441997,
+        0.3260126224834008
+      ],
+      "ratios": {
+        "K0": 8.564333978259397,
+        "C": 1.189299418993946,
+        "H_dim": 0.4890189337251012,
+        "W_D": null,
+        "max_local_knudsen": 2.410964975317749
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g16_none.json",
+      "reference_sha256": "1ce44fa7e5853441bb76b16cb9c5387a22141d86d5f09592df3a123d96b1e2cf"
+    },
+    {
+      "name": "train_g16_poisson",
+      "set": "train",
+      "group": "train_g16",
+      "cell": [
+        3,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.9663467974386513,
+        0.03536226047441997,
+        0.3260126224834008
+      ],
+      "ratios": {
+        "K0": 8.564333978259397,
+        "C": 1.189299418993946,
+        "H_dim": 0.4890189337251012,
+        "W_D": 49.70559132676276,
+        "max_local_knudsen": 1.8342636596490434
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g16_poisson.json",
+      "reference_sha256": "77683a77dab751e270bba260d8c2fac8309898d76ceef7cbdda5ad95bbd12986"
+    },
+    {
+      "name": "train_g17_none",
+      "set": "train",
+      "group": "train_g17",
+      "cell": [
+        3,
+        1,
+        1
+      ],
+      "u_norm": [
+        0.8932251635432937,
+        0.3884110892280581,
+        0.1433594303359428
+      ],
+      "ratios": {
+        "K0": 6.115758492876438,
+        "C": 2.5925455556561676,
+        "H_dim": 0.21503914550391423,
+        "W_D": null,
+        "max_local_knudsen": 6.298600588504861
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g17_none.json",
+      "reference_sha256": "8ba0763e5a1d76b86b49ec6214e79e7bdc8829b05fab5cc766ba2d5c544b44b4"
+    },
+    {
+      "name": "train_g17_poisson",
+      "set": "train",
+      "group": "train_g17",
+      "cell": [
+        3,
+        1,
+        1
+      ],
+      "u_norm": [
+        0.8932251635432937,
+        0.3884110892280581,
+        0.1433594303359428
+      ],
+      "ratios": {
+        "K0": 6.115758492876439,
+        "C": 2.5925455556561676,
+        "H_dim": 0.21503914550391423,
+        "W_D": 144.24020746065105,
+        "max_local_knudsen": 6.298600588505027
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g17_poisson.json",
+      "reference_sha256": "6485dc1ed5d505dbc74d9d353ecc07afd1923aa19f4610416b98ffd8bcb84974"
+    },
+    {
+      "name": "train_g18_none",
+      "set": "train",
+      "group": "train_g18",
+      "cell": [
+        3,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.9034627733134619,
+        0.431160612932814,
+        0.6650455245495398
+      ],
+      "ratios": {
+        "K0": 6.410996600979137,
+        "C": 2.8490915363380704,
+        "H_dim": 0.9975682868243098,
+        "W_D": null,
+        "max_local_knudsen": 7.04855869036946
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g18_none.json",
+      "reference_sha256": "12ec08c2711d9fc2bce359d572695fa4fc1cf128705c47af9f378ad28c783dee"
+    },
+    {
+      "name": "train_g18_poisson",
+      "set": "train",
+      "group": "train_g18",
+      "cell": [
+        3,
+        1,
+        2
+      ],
+      "u_norm": [
+        0.9034627733134619,
+        0.431160612932814,
+        0.6650455245495399
+      ],
+      "ratios": {
+        "K0": 6.410996600979137,
+        "C": 2.8490915363380704,
+        "H_dim": 0.9975682868243099,
+        "W_D": 34.708227234938946,
+        "max_local_knudsen": 7.048558690368766
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g18_poisson.json",
+      "reference_sha256": "7be510b7370329b51f94d2a6e5ae30adb8f78f20719a0ced00dd4b37d0bad35e"
+    },
+    {
+      "name": "train_g19_none",
+      "set": "train",
+      "group": "train_g19",
+      "cell": [
+        3,
+        2,
+        1
+      ],
+      "u_norm": [
+        0.9375946586136116,
+        0.6449245776053883,
+        0.26747232541233706
+      ],
+      "ratios": {
+        "K0": 7.502211737450558,
+        "C": 4.566906316488301,
+        "H_dim": 0.4012084881185056,
+        "W_D": null,
+        "max_local_knudsen": 10.452797923105393
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g19_none.json",
+      "reference_sha256": "fd85e18061b5a9c0435350ccb8027196fdec5c1e2733c57da697aeefd9ecb7b5"
+    },
+    {
+      "name": "train_g19_poisson",
+      "set": "train",
+      "group": "train_g19",
+      "cell": [
+        3,
+        2,
+        1
+      ],
+      "u_norm": [
+        0.9375946586136116,
+        0.6449245776053883,
+        0.26747232541233706
+      ],
+      "ratios": {
+        "K0": 7.5022117374505575,
+        "C": 4.566906316488301,
+        "H_dim": 0.4012084881185056,
+        "W_D": 19.138143859098047,
+        "max_local_knudsen": 10.452797923106356
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g19_poisson.json",
+      "reference_sha256": "be647e8b6f88741bca2001d1907606178c6b70de6bb8b099fdc5179e962fb534"
+    },
+    {
+      "name": "train_g20_none",
+      "set": "train",
+      "group": "train_g20",
+      "cell": [
+        3,
+        2,
+        2
+      ],
+      "u_norm": [
+        0.9457481751045886,
+        0.7099749946108118,
+        0.6358841339475128
+      ],
+      "ratios": {
+        "K0": 7.789262684656823,
+        "C": 5.272054708885271,
+        "H_dim": 0.9538262009212691,
+        "W_D": null,
+        "max_local_knudsen": 9.13062881652076
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g20_none.json",
+      "reference_sha256": "30b33096494e5538255977f381da3a4ec9b6c1aff1e5a3b12d58224004b181e0"
+    },
+    {
+      "name": "train_g20_poisson",
+      "set": "train",
+      "group": "train_g20",
+      "cell": [
+        3,
+        2,
+        2
+      ],
+      "u_norm": [
+        0.9457481751045886,
+        0.7099749946108118,
+        0.6358841339475128
+      ],
+      "ratios": {
+        "K0": 7.789262684656822,
+        "C": 5.272054708885271,
+        "H_dim": 0.9538262009212691,
+        "W_D": 54.44625994139089,
+        "max_local_knudsen": 6.7453206761230655
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g20_poisson.json",
+      "reference_sha256": "84245b8aa9a19960946c64ab9c4f1f2197b4d7123cc64c10d2341bfbb83303c1"
+    },
+    {
+      "name": "train_g21_none",
+      "set": "train",
+      "group": "train_g21",
+      "cell": [
+        3,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.8696687856618078,
+        0.9949335749294366,
+        0.7647624545927117
+      ],
+      "ratios": {
+        "K0": 5.487032989827086,
+        "C": 9.888793042685382,
+        "H_dim": 1.1471436818890677,
+        "W_D": null,
+        "max_local_knudsen": 5.1310579296894385
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g21_none.json",
+      "reference_sha256": "c4021dad9957c99801e94719853929b7a96f311f993db176e235ae0e71428a7a"
+    },
+    {
+      "name": "train_g21_poisson",
+      "set": "train",
+      "group": "train_g21",
+      "cell": [
+        3,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.8696687856618078,
+        0.9949335749294366,
+        0.7647624545927117
+      ],
+      "ratios": {
+        "K0": 5.487032989827086,
+        "C": 9.888793042685382,
+        "H_dim": 1.1471436818890677,
+        "W_D": 28.111063719410208,
+        "max_local_knudsen": 5.131057929687206
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "train/train_g21_poisson.json",
+      "reference_sha256": "08745ff1f5ff85840eac5e153893b7411b72981c34a91123dfb1ec24fe1eb511"
+    },
+    {
+      "name": "train_g22_none",
+      "set": "train",
+      "group": "train_g22",
+      "cell": [
+        2,
+        3,
+        0
+      ],
+      "u_norm": [
+        0.6641660662013954,
+        0.8413314621593567,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.129767190731564,
+        "C": 7.045294941965545,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 3.38399700482927
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g22_none.json",
+      "reference_sha256": "fd48806d0064b4b87cc90159986a28489bc59d99f5acb5ad52cac28d095819b6"
+    },
+    {
+      "name": "train_g22_poisson",
+      "set": "train",
+      "group": "train_g22",
+      "cell": [
+        2,
+        3,
+        0
+      ],
+      "u_norm": [
+        0.6641660662013954,
+        0.8413314621593567,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.129767190731564,
+        "C": 7.045294941965545,
+        "H_dim": 0.0,
+        "W_D": 23.602360274403264,
+        "max_local_knudsen": 3.38399700482962
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g22_poisson.json",
+      "reference_sha256": "c6735223d9a4685d05b241ed9ae68fe7bbd04873c6c5303a70fb027a6b72869a"
+    },
+    {
+      "name": "train_g23_none",
+      "set": "train",
+      "group": "train_g23",
+      "cell": [
+        1,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.4360503330147417,
+        0.41763818174695266,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.7449046169011767,
+        "C": 2.765309216704967,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 0.5371101329183011
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g23_none.json",
+      "reference_sha256": "6bf88bf96f533bc85e8cd794a5d59aa30946a8933a1591326ba34b8fbf7eec71"
+    },
+    {
+      "name": "train_g23_poisson",
+      "set": "train",
+      "group": "train_g23",
+      "cell": [
+        1,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.4360503330147417,
+        0.41763818174695266,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.7449046169011767,
+        "C": 2.765309216704967,
+        "H_dim": 0.0,
+        "W_D": 146.5799915015154,
+        "max_local_knudsen": 0.5371118552583545
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "train/train_g23_poisson.json",
+      "reference_sha256": "d6a3605761e7f3d14abcd1486d3e62d13079f35f1464ac24ed5823040ec3308b"
+    },
+    {
+      "name": "check_g00_none",
+      "set": "check",
+      "group": "check_g00",
+      "cell": [
+        0,
+        1,
+        1
+      ],
+      "u_norm": [
+        0.1998580699810729,
+        0.42472768030436014,
+        0.26462183623053914
+      ],
+      "ratios": {
+        "K0": 0.2510245169100191,
+        "C": 2.808922431534045,
+        "H_dim": 0.3969327543458087,
+        "W_D": null,
+        "max_local_knudsen": 0.23215108387974945
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g00_none.json",
+      "reference_sha256": "1820c4ba6469c99d7eedca387b6441bab471941a2999ce7918dd67964f43a6d7"
+    },
+    {
+      "name": "check_g00_poisson",
+      "set": "check",
+      "group": "check_g00",
+      "cell": [
+        0,
+        1,
+        1
+      ],
+      "u_norm": [
+        0.1998580699810729,
+        0.42472768030436014,
+        0.26462183623053914
+      ],
+      "ratios": {
+        "K0": 0.2510245169100191,
+        "C": 2.808922431534045,
+        "H_dim": 0.3969327543458087,
+        "W_D": 94.71008737238047,
+        "max_local_knudsen": 0.18218991664268316
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g00_poisson.json",
+      "reference_sha256": "32fb12854f0ef8ea4f68195b9a8c584667dff0a72548e5dc795715ae26b56668"
+    },
+    {
+      "name": "check_g01_none",
+      "set": "check",
+      "group": "check_g01",
+      "cell": [
+        1,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.4550939105939126,
+        0.030417564956953684,
+        0.3365064640851896
+      ],
+      "ratios": {
+        "K0": 0.8131821204703904,
+        "C": 1.1763896243817737,
+        "H_dim": 0.5047596961277844,
+        "W_D": null,
+        "max_local_knudsen": 0.17990968371785812
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g01_none.json",
+      "reference_sha256": "516c0f7b4961cd3da7e31e120f3c397af38718a7bb28a1d75c6dec723c74ed05"
+    },
+    {
+      "name": "check_g01_poisson",
+      "set": "check",
+      "group": "check_g01",
+      "cell": [
+        1,
+        0,
+        1
+      ],
+      "u_norm": [
+        0.4550939105939126,
+        0.030417564956953684,
+        0.3365064640851896
+      ],
+      "ratios": {
+        "K0": 0.8131821204703905,
+        "C": 1.1763896243817737,
+        "H_dim": 0.5047596961277844,
+        "W_D": 146.5117500770302,
+        "max_local_knudsen": 0.17990606147482707
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g01_poisson.json",
+      "reference_sha256": "3a71bdd24e4e1a65c09362008d1f08ca34b3b6b1ee189f0a103d73e3591887d6"
+    },
+    {
+      "name": "check_g02_none",
+      "set": "check",
+      "group": "check_g02",
+      "cell": [
+        1,
+        0,
+        2
+      ],
+      "u_norm": [
+        0.3952634588586229,
+        0.08933290547643209,
+        0.613288579900089
+      ],
+      "ratios": {
+        "K0": 0.6173435538628764,
+        "C": 1.3397626360349435,
+        "H_dim": 0.9199328698501335,
+        "W_D": null,
+        "max_local_knudsen": 0.2753397473267693
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g02_none.json",
+      "reference_sha256": "98c843cdb2f144c73be56857d1b14a6027c208b59c45fa4ae331dedd4b13ca28"
+    },
+    {
+      "name": "check_g02_poisson",
+      "set": "check",
+      "group": "check_g02",
+      "cell": [
+        1,
+        0,
+        2
+      ],
+      "u_norm": [
+        0.39526345885862285,
+        0.08933290547643209,
+        0.6132885799000888
+      ],
+      "ratios": {
+        "K0": 0.6173435538628763,
+        "C": 1.3397626360349435,
+        "H_dim": 0.9199328698501332,
+        "W_D": 49.06299537816855,
+        "max_local_knudsen": 0.20286011573155294
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g02_poisson.json",
+      "reference_sha256": "acc10544a0e7661e667daa01e92a1d9224b1e31b817a25049957f0688e2a8427"
+    },
+    {
+      "name": "check_g03_none",
+      "set": "check",
+      "group": "check_g03",
+      "cell": [
+        1,
+        2,
+        0
+      ],
+      "u_norm": [
+        0.3248150512325567,
+        0.590137350386475,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.44630330452866596,
+        "C": 4.04671543611413,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 0.5916066922864979
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g03_none.json",
+      "reference_sha256": "6daa9ada37731ac858afa07ad67b43e3a5a56481064520a857d48da9a9c98137"
+    },
+    {
+      "name": "check_g03_poisson",
+      "set": "check",
+      "group": "check_g03",
+      "cell": [
+        1,
+        2,
+        0
+      ],
+      "u_norm": [
+        0.3248150512325567,
+        0.590137350386475,
+        0.0
+      ],
+      "ratios": {
+        "K0": 0.44630330452866596,
+        "C": 4.04671543611413,
+        "H_dim": 0.0,
+        "W_D": 78.9539148618514,
+        "max_local_knudsen": 0.5916031474238483
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g03_poisson.json",
+      "reference_sha256": "0aca428a8006bd99522295f2c0a81142cd00b0615945f3488df31a662bd6670e"
+    },
+    {
+      "name": "check_g04_none",
+      "set": "check",
+      "group": "check_g04",
+      "cell": [
+        2,
+        1,
+        3
+      ],
+      "u_norm": [
+        0.6794271688263511,
+        0.4438638787806615,
+        0.7612625308651985
+      ],
+      "ratios": {
+        "K0": 2.2848323421949104,
+        "C": 2.9301094705923982,
+        "H_dim": 1.1418937962977977,
+        "W_D": null,
+        "max_local_knudsen": 1.6882633908909537
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g04_none.json",
+      "reference_sha256": "d01cc9319fa85b84830a9e7ee15f4a71c651ca519b66a3cdfc6777ecdfc0b99a"
+    },
+    {
+      "name": "check_g04_poisson",
+      "set": "check",
+      "group": "check_g04",
+      "cell": [
+        2,
+        1,
+        3
+      ],
+      "u_norm": [
+        0.6794271688263511,
+        0.4438638787806615,
+        0.7612625308651985
+      ],
+      "ratios": {
+        "K0": 2.2848323421949104,
+        "C": 2.9301094705923982,
+        "H_dim": 1.1418937962977977,
+        "W_D": 35.802296978334674,
+        "max_local_knudsen": 1.6882633908911784
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g04_poisson.json",
+      "reference_sha256": "ebeb42cc286494533f8e848299c13b95006c7ba3767d33078344020799417b19"
+    },
+    {
+      "name": "check_g05_none",
+      "set": "check",
+      "group": "check_g05",
+      "cell": [
+        2,
+        2,
+        0
+      ],
+      "u_norm": [
+        0.7059511907515428,
+        0.6836433532876645,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.581679828597181,
+        "C": 4.9743713612813725,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 3.720950971023096
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "varying",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g05_none.json",
+      "reference_sha256": "38179269a8ce63e5cc222154110b91454d089628461f022183f5c92e2bd9f0fe"
+    },
+    {
+      "name": "check_g05_poisson",
+      "set": "check",
+      "group": "check_g05",
+      "cell": [
+        2,
+        2,
+        0
+      ],
+      "u_norm": [
+        0.7059511907515428,
+        0.6836433532876645,
+        0.0
+      ],
+      "ratios": {
+        "K0": 2.581679828597181,
+        "C": 4.9743713612813725,
+        "H_dim": 0.0,
+        "W_D": 29.616563172272027,
+        "max_local_knudsen": 3.7209509710230213
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g05_poisson.json",
+      "reference_sha256": "b9b2704c4c541cc444de4372171388633b40d2722c90f79989e949722b260474"
+    },
+    {
+      "name": "check_g06_none",
+      "set": "check",
+      "group": "check_g06",
+      "cell": [
+        2,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.6016355949200602,
+        0.8534880074593202,
+        0.9589087436335796
+      ],
+      "ratios": {
+        "K0": 1.5968759855134542,
+        "C": 7.236899344838969,
+        "H_dim": 1.4383631154503693,
+        "W_D": null,
+        "max_local_knudsen": 2.549873861121244
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g06_none.json",
+      "reference_sha256": "c9e01aa8da6db7ae88c594ae4da2d95ad8ff89f40d933cb72c452181207f1ec8"
+    },
+    {
+      "name": "check_g06_poisson",
+      "set": "check",
+      "group": "check_g06",
+      "cell": [
+        2,
+        3,
+        3
+      ],
+      "u_norm": [
+        0.6016355949200602,
+        0.8534880074593202,
+        0.9589087436335796
+      ],
+      "ratios": {
+        "K0": 1.5968759855134542,
+        "C": 7.236899344838969,
+        "H_dim": 1.4383631154503693,
+        "W_D": 62.82829030566304,
+        "max_local_knudsen": 2.5498738611212355
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g06_poisson.json",
+      "reference_sha256": "76a60912b43ec522eaad708cd9b1b08c89f55a237a70627f47ffa0a858c9ef6c"
+    },
+    {
+      "name": "check_g07_none",
+      "set": "check",
+      "group": "check_g07",
+      "cell": [
+        3,
+        0,
+        0
+      ],
+      "u_norm": [
+        0.8823520670798137,
+        0.13766458916768215,
+        0.0
+      ],
+      "ratios": {
+        "K0": 5.817067913512258,
+        "C": 1.4905926222089858,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 2.4157042131336466
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g07_none.json",
+      "reference_sha256": "5b8e7e86a6fe173c5d488c3b98cd0dc0e2e3e82882aed7ca2394cb5ddb5cdcaf"
+    },
+    {
+      "name": "check_g07_poisson",
+      "set": "check",
+      "group": "check_g07",
+      "cell": [
+        3,
+        0,
+        0
+      ],
+      "u_norm": [
+        0.8823520670798137,
+        0.13766458916768215,
+        0.0
+      ],
+      "ratios": {
+        "K0": 5.817067913512258,
+        "C": 1.4905926222089858,
+        "H_dim": 0.0,
+        "W_D": 17.304861339393625,
+        "max_local_knudsen": 2.4157042131336337
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g07_poisson.json",
+      "reference_sha256": "c67816612a26ea496caaaac402e985ca1a48fc7f680c53cbc4a9287b25f4f31c"
+    },
+    {
+      "name": "check_g08_none",
+      "set": "check",
+      "group": "check_g08",
+      "cell": [
+        3,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.8959769538156156,
+        0.3307859906748012,
+        0.0
+      ],
+      "ratios": {
+        "K0": 6.193753362921602,
+        "C": 2.2828982514864515,
+        "H_dim": 0.0,
+        "W_D": null,
+        "max_local_knudsen": 3.7653760992180585
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "varying",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g08_none.json",
+      "reference_sha256": "8059b2dfb90c75692b7bfff4f4e8ec0113af89f4b1d54ba7e39dbc225c5fe9f4"
+    },
+    {
+      "name": "check_g08_poisson",
+      "set": "check",
+      "group": "check_g08",
+      "cell": [
+        3,
+        1,
+        0
+      ],
+      "u_norm": [
+        0.8959769538156156,
+        0.3307859906748012,
+        0.0
+      ],
+      "ratios": {
+        "K0": 6.193753362921603,
+        "C": 2.2828982514864515,
+        "H_dim": 0.0,
+        "W_D": 39.900331790437676,
+        "max_local_knudsen": 4.035607271044464
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "two_spots",
+        "nu_model": "coulomb",
+        "density_profile": "uniform",
+        "heating_regime": "unheated"
+      },
+      "record_path": "check/check_g08_poisson.json",
+      "reference_sha256": "e6ff4c5287b7b949c615695261a0d50c437070f4dce6ac2d53fe7942c21291c7"
+    },
+    {
+      "name": "check_g09_none",
+      "set": "check",
+      "group": "check_g09",
+      "cell": [
+        3,
+        3,
+        2
+      ],
+      "u_norm": [
+        0.7947395205049653,
+        0.8991739282234218,
+        0.6034469677112455
+      ],
+      "ratios": {
+        "K0": 3.8857874474680223,
+        "C": 8.004742945305598,
+        "H_dim": 0.9051704515668683,
+        "W_D": null,
+        "max_local_knudsen": 6.353855243641291
+      },
+      "discrete": {
+        "field": "none",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g09_none.json",
+      "reference_sha256": "f32dc5deb3e6b00c62d93a176e411e643e5f6744421589ce2b429bf0632adec4"
+    },
+    {
+      "name": "check_g09_poisson",
+      "set": "check",
+      "group": "check_g09",
+      "cell": [
+        3,
+        3,
+        2
+      ],
+      "u_norm": [
+        0.7947395205049653,
+        0.8991739282234218,
+        0.6034469677112454
+      ],
+      "ratios": {
+        "K0": 3.8857874474680227,
+        "C": 8.004742945305598,
+        "H_dim": 0.905170451566868,
+        "W_D": 21.47494145954283,
+        "max_local_knudsen": 6.353855243642131
+      },
+      "discrete": {
+        "field": "poisson",
+        "shape": "one_spot",
+        "nu_model": "const",
+        "density_profile": "uniform",
+        "heating_regime": "heated"
+      },
+      "record_path": "check/check_g09_poisson.json",
+      "reference_sha256": "d9605db8d8ca4b367623c0508a0d0ae2cc1696fc02e94686faed70818e807916"
+    }
+  ],
+  "replacements": [],
+  "coverage_table": {
+    "n_cases": 68,
+    "n_groups": 34,
+    "discrete": {
+      "field": {
+        "none": 34,
+        "poisson": 34
+      },
+      "shape": {
+        "one_spot": 34,
+        "two_spots": 34
+      },
+      "nu_model": {
+        "const": 34,
+        "coulomb": 34
+      },
+      "density_profile": {
+        "uniform": 51,
+        "varying": 17
+      },
+      "heating_regime": {
+        "heated": 52,
+        "unheated": 16
+      }
+    },
+    "axis_bins": {
+      "K0": [
+        10,
+        20,
+        20,
+        18
+      ],
+      "C": [
+        18,
+        20,
+        14,
+        16
+      ],
+      "H_dim": [
+        16,
+        16,
+        18,
+        18
+      ]
+    },
+    "conditional_strata": {
+      "W_D": [
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        3,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "min_exclusion_distance": 0.03281723093079705,
+  "cross_set_audit": {
+    "passed": true,
+    "min_distance": 0.14741356118693377,
+    "d_min": 0.08,
+    "shared_cells": [],
+    "shared_groups": [],
+    "pair_distances": {
+      "train:check": 0.14741356118693377
+    }
+  }
+}

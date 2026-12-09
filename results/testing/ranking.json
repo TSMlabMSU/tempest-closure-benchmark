@@ -1,0 +1,1571 @@
+{
+  "order": [
+    "coarse_kinetic_solve",
+    "Hybrid chain (a_q=2, a_tail=2)",
+    "Dynamic chain J=6, linear tail",
+    "5-moment chain, T-gradient source",
+    "six_moment_chain",
+    "Dynamic chain J=4",
+    "5-moment chain (q, r-r_M evolved)",
+    "Chain + q^2/p, in-loop tuned (beta, g, d)",
+    "PINN local closure",
+    "Chain q eq., depth kernel, source vt, corrected source",
+    "Chain + full second-order source",
+    "relaxing_flux",
+    "Chain-closed q equation",
+    "learned kernel v2 + drive-rate term (stateless, uses t)",
+    "Linear kernel (local lambda)",
+    "closures-LinearKernel",
+    "closures-FluxLimited",
+    "closures-Fourier"
+  ],
+  "not_ranked": {
+    "closures-Grad4": "an entry check failed or a case did not finish",
+    "flight_path": "an entry check failed or a case did not finish",
+    "Quasi-steady": "an entry check failed or a case did not finish",
+    "learned kernel v2 + MLP ensemble (stateless, uses t)": "an entry check failed or a case did not finish"
+  },
+  "comparison": "closures-Fourier",
+  "ratio_to_comparison": {
+    "coarse_kinetic_solve": 0.02976342590704252,
+    "Hybrid chain (a_q=2, a_tail=2)": 0.056264702564611115,
+    "Dynamic chain J=6, linear tail": 0.058249701847868714,
+    "5-moment chain, T-gradient source": 0.06159838764128465,
+    "six_moment_chain": 0.08518607785203049,
+    "Dynamic chain J=4": 0.0943594854961051,
+    "5-moment chain (q, r-r_M evolved)": 0.0945582469201858,
+    "Chain + q^2/p, in-loop tuned (beta, g, d)": 0.10853630536181909,
+    "PINN local closure": 0.12181285149670583,
+    "Chain q eq., depth kernel, source vt, corrected source": 0.13569990992987566,
+    "Chain + full second-order source": 0.13895740110731034,
+    "relaxing_flux": 0.18510364145599703,
+    "Chain-closed q equation": 0.19215186334838177,
+    "learned kernel v2 + drive-rate term (stateless, uses t)": 0.19941450277383943,
+    "Linear kernel (local lambda)": 0.4555400456235247,
+    "closures-LinearKernel": 0.6375568485701066,
+    "closures-FluxLimited": 0.742566007206498
+  },
+  "interval_vs_comparison": {
+    "coarse_kinetic_solve": [
+      -0.27718819310969256,
+      -0.11761739795274037
+    ],
+    "Hybrid chain (a_q=2, a_tail=2)": [
+      -0.26865108788543335,
+      -0.11475836551326557
+    ],
+    "Dynamic chain J=6, linear tail": [
+      -0.26880955305665755,
+      -0.11415456269564407
+    ],
+    "5-moment chain, T-gradient source": [
+      -0.2673579751933215,
+      -0.11411572628299899
+    ],
+    "six_moment_chain": [
+      -0.26233024533010524,
+      -0.1101167409459694
+    ],
+    "Dynamic chain J=4": [
+      -0.257560631177106,
+      -0.11026305695463014
+    ],
+    "5-moment chain (q, r-r_M evolved)": [
+      -0.25751439050117,
+      -0.11023193682904239
+    ],
+    "Chain + q^2/p, in-loop tuned (beta, g, d)": [
+      -0.25451235042893083,
+      -0.10836895640460871
+    ],
+    "PINN local closure": [
+      -0.24765424435575886,
+      -0.10777022163577882
+    ],
+    "Chain q eq., depth kernel, source vt, corrected source": [
+      -0.24679885036340557,
+      -0.10538408799460872
+    ],
+    "Chain + full second-order source": [
+      -0.24616895394419192,
+      -0.10510726329815448
+    ],
+    "relaxing_flux": [
+      -0.23386360734682013,
+      -0.09900634626197884
+    ],
+    "Chain-closed q equation": [
+      -0.2321713903921938,
+      -0.097835021604693
+    ],
+    "learned kernel v2 + drive-rate term (stateless, uses t)": [
+      -0.23482337009027596,
+      -0.09389786561056507
+    ],
+    "Linear kernel (local lambda)": [
+      -0.1663104137572005,
+      -0.06139767673864029
+    ],
+    "closures-LinearKernel": [
+      -0.12669264841859867,
+      -0.033663611603352475
+    ],
+    "closures-FluxLimited": [
+      -0.12210063327450396,
+      0.00025938008582516547
+    ]
+  },
+  "pairs": {
+    "coarse_kinetic_solve|Hybrid chain (a_q=2, a_tail=2)": {
+      "difference": -0.004988685165994515,
+      "interval": [
+        -0.008807138492587237,
+        -0.002508148752017125
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Dynamic chain J=6, linear tail": {
+      "difference": -0.005362347786359968,
+      "interval": [
+        -0.00994802252452629,
+        -0.0025143112653489385
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|5-moment chain, T-gradient source": {
+      "difference": -0.005992715121452849,
+      "interval": [
+        -0.009917150898240558,
+        -0.0031320004381740004
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|six_moment_chain": {
+      "difference": -0.010432937446395656,
+      "interval": [
+        -0.016009322161371006,
+        -0.006420163049808841
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Dynamic chain J=4": {
+      "difference": -0.01215976907141271,
+      "interval": [
+        -0.020264612782409715,
+        -0.006661943183964763
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.012197184558247386,
+      "interval": [
+        -0.02028562200589612,
+        -0.006697457350556125
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.014828459032236372,
+      "interval": [
+        -0.024070793588023963,
+        -0.008514606747444288
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|PINN local closure": {
+      "difference": -0.01732767858360224,
+      "interval": [
+        -0.03139030524824484,
+        -0.008764155876840627
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.019941822924647332,
+      "interval": [
+        -0.030987126394119345,
+        -0.011862888978628945
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Chain + full second-order source": {
+      "difference": -0.0205550234932541,
+      "interval": [
+        -0.03184093466637042,
+        -0.012205311922805738
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|relaxing_flux": {
+      "difference": -0.029241739520882323,
+      "interval": [
+        -0.043788408557782946,
+        -0.018056468854017935
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Chain-closed q equation": {
+      "difference": -0.030568519375887376,
+      "interval": [
+        -0.045551804275429104,
+        -0.019239730921276055
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.031935661873809265,
+      "interval": [
+        -0.045056965045882164,
+        -0.022081734316803363
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|Linear kernel (local lambda)": {
+      "difference": -0.08014955408573808,
+      "interval": [
+        -0.11131332534811977,
+        -0.055616070820958055
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|closures-LinearKernel": {
+      "difference": -0.1144129798276083,
+      "interval": [
+        -0.15477317265963042,
+        -0.07957414025822154
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|closures-FluxLimited": {
+      "difference": -0.13418024005253484,
+      "interval": [
+        -0.1670034598344585,
+        -0.10716333154512447
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "coarse_kinetic_solve|closures-Fourier": {
+      "difference": -0.18264043907109445,
+      "interval": [
+        -0.27718819310969256,
+        -0.11761739795274037
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Dynamic chain J=6, linear tail": {
+      "difference": -0.00037366262036545375,
+      "interval": [
+        -0.0026498621964184633,
+        0.0017966182926234687
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|5-moment chain, T-gradient source": {
+      "difference": -0.001004029955458334,
+      "interval": [
+        -0.0022959282735437727,
+        0.00022164737788838454
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|six_moment_chain": {
+      "difference": -0.005444252280401142,
+      "interval": [
+        -0.008793563473089499,
+        -0.002526336908688855
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Dynamic chain J=4": {
+      "difference": -0.007171083905418195,
+      "interval": [
+        -0.011933830040373895,
+        -0.0038465838958752978
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.007208499392252871,
+      "interval": [
+        -0.011966102354079335,
+        -0.003879432179309494
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.009839773866241857,
+      "interval": [
+        -0.016209102979284726,
+        -0.005540147872457054
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|PINN local closure": {
+      "difference": -0.012338993417607724,
+      "interval": [
+        -0.023697376749676587,
+        -0.005684104288262892
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.014953137758652818,
+      "interval": [
+        -0.022757671257909645,
+        -0.008876516014765495
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Chain + full second-order source": {
+      "difference": -0.015566338327259585,
+      "interval": [
+        -0.02366802766627055,
+        -0.009260867220664217
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|relaxing_flux": {
+      "difference": -0.02425305435488781,
+      "interval": [
+        -0.03560054099221993,
+        -0.015094178730556348
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Chain-closed q equation": {
+      "difference": -0.025579834209892863,
+      "interval": [
+        -0.03729845062089694,
+        -0.016269413899993437
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.026946976707814756,
+      "interval": [
+        -0.037678815548781275,
+        -0.01891138053853785
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|Linear kernel (local lambda)": {
+      "difference": -0.07516086891974356,
+      "interval": [
+        -0.10322855415119103,
+        -0.05266317718084582
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|closures-LinearKernel": {
+      "difference": -0.10942429466161378,
+      "interval": [
+        -0.14715121164862474,
+        -0.07647712511460397
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|closures-FluxLimited": {
+      "difference": -0.12919155488654033,
+      "interval": [
+        -0.15883447056224415,
+        -0.10418287918322285
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Hybrid chain (a_q=2, a_tail=2)|closures-Fourier": {
+      "difference": -0.17765175390509994,
+      "interval": [
+        -0.26865108788543335,
+        -0.11475836551326557
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|5-moment chain, T-gradient source": {
+      "difference": -0.0006303673350928803,
+      "interval": [
+        -0.0033355776836994345,
+        0.0021232410747422407
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|six_moment_chain": {
+      "difference": -0.005070589660035688,
+      "interval": [
+        -0.006698108605152044,
+        -0.0035767198736019294
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Dynamic chain J=4": {
+      "difference": -0.0067974212850527415,
+      "interval": [
+        -0.011292010866247178,
+        -0.0035953132930074687
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.006834836771887417,
+      "interval": [
+        -0.011323703874806364,
+        -0.003633028116731565
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.009466111245876404,
+      "interval": [
+        -0.01713649967773737,
+        -0.004102085650062019
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|PINN local closure": {
+      "difference": -0.01196533079724227,
+      "interval": [
+        -0.024340264861568577,
+        -0.00438711433538178
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.014579475138287364,
+      "interval": [
+        -0.023233485946674248,
+        -0.008112946545393594
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Chain + full second-order source": {
+      "difference": -0.015192675706894131,
+      "interval": [
+        -0.02403887714821474,
+        -0.008550813303085365
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|relaxing_flux": {
+      "difference": -0.023879391734522352,
+      "interval": [
+        -0.03539811609931751,
+        -0.014609647055134976
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Chain-closed q equation": {
+      "difference": -0.025206171589527405,
+      "interval": [
+        -0.03697223407531927,
+        -0.015752187530660766
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.0265733140874493,
+      "interval": [
+        -0.03803267664110346,
+        -0.01809724314404647
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|Linear kernel (local lambda)": {
+      "difference": -0.07478720629937811,
+      "interval": [
+        -0.10350554139696609,
+        -0.05187713241278252
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|closures-LinearKernel": {
+      "difference": -0.10905063204124833,
+      "interval": [
+        -0.14664729837039542,
+        -0.07614898453293692
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|closures-FluxLimited": {
+      "difference": -0.12881789226617488,
+      "interval": [
+        -0.1574248967269899,
+        -0.10436017867204156
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=6, linear tail|closures-Fourier": {
+      "difference": -0.17727809128473448,
+      "interval": [
+        -0.26880955305665755,
+        -0.11415456269564407
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|six_moment_chain": {
+      "difference": -0.004440222324942808,
+      "interval": [
+        -0.007970654890019802,
+        -0.001462710233673244
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Dynamic chain J=4": {
+      "difference": -0.006167053949959861,
+      "interval": [
+        -0.010851690812941047,
+        -0.0032062899713142714
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.006204469436794537,
+      "interval": [
+        -0.010892574245090485,
+        -0.003223260544141151
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.008835743910783523,
+      "interval": [
+        -0.014927855053255333,
+        -0.004925862978854678
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|PINN local closure": {
+      "difference": -0.01133496346214939,
+      "interval": [
+        -0.021869731135786673,
+        -0.005237238398376147
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.013949107803194484,
+      "interval": [
+        -0.021423471912954063,
+        -0.008323033979656485
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Chain + full second-order source": {
+      "difference": -0.01456230837180125,
+      "interval": [
+        -0.02229197890401509,
+        -0.008658033335429582
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|relaxing_flux": {
+      "difference": -0.023249024399429476,
+      "interval": [
+        -0.03422654521866947,
+        -0.014509040147795176
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Chain-closed q equation": {
+      "difference": -0.02457580425443453,
+      "interval": [
+        -0.035906591646971166,
+        -0.015666343285193007
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.02594294675235642,
+      "interval": [
+        -0.03660209586701952,
+        -0.018072637640433438
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|Linear kernel (local lambda)": {
+      "difference": -0.07415683896428522,
+      "interval": [
+        -0.10183813618683502,
+        -0.052185141114950796
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|closures-LinearKernel": {
+      "difference": -0.10842026470615544,
+      "interval": [
+        -0.14564357270256909,
+        -0.07602676846442055
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|closures-FluxLimited": {
+      "difference": -0.12818752493108201,
+      "interval": [
+        -0.15768206588270078,
+        -0.10335068159504165
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain, T-gradient source|closures-Fourier": {
+      "difference": -0.17664772394964162,
+      "interval": [
+        -0.2673579751933215,
+        -0.11411572628299899
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|Dynamic chain J=4": {
+      "difference": -0.0017268316250170536,
+      "interval": [
+        -0.005303326468017123,
+        0.000618472202165939
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "six_moment_chain|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.0017642471118517293,
+      "interval": [
+        -0.005358225786542244,
+        0.0005774636903659553
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "six_moment_chain|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.004395521585840716,
+      "interval": [
+        -0.01190486478460467,
+        0.0009551942724191657
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "six_moment_chain|PINN local closure": {
+      "difference": -0.006894741137206582,
+      "interval": [
+        -0.018978036054304946,
+        0.00037549963149981
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "six_moment_chain|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.009508885478251676,
+      "interval": [
+        -0.017587742287620542,
+        -0.003726488876199977
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|Chain + full second-order source": {
+      "difference": -0.010122086046858443,
+      "interval": [
+        -0.018307807787977196,
+        -0.004222087772570055
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|relaxing_flux": {
+      "difference": -0.018808802074486666,
+      "interval": [
+        -0.029221452707951595,
+        -0.010679728756156057
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|Chain-closed q equation": {
+      "difference": -0.02013558192949172,
+      "interval": [
+        -0.03083599436187796,
+        -0.011883965204229633
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.021502724427413612,
+      "interval": [
+        -0.03282747330990556,
+        -0.013477963575472028
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|Linear kernel (local lambda)": {
+      "difference": -0.06971661663934242,
+      "interval": [
+        -0.09761882107898366,
+        -0.04801454101996763
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|closures-LinearKernel": {
+      "difference": -0.10398004238121264,
+      "interval": [
+        -0.1403449850293822,
+        -0.0720206177919747
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|closures-FluxLimited": {
+      "difference": -0.1237473026061392,
+      "interval": [
+        -0.1512672040037115,
+        -0.10056686620056922
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "six_moment_chain|closures-Fourier": {
+      "difference": -0.1722075016246988,
+      "interval": [
+        -0.26233024533010524,
+        -0.1101167409459694
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|5-moment chain (q, r-r_M evolved)": {
+      "difference": -0.000037415486834675715,
+      "interval": [
+        -0.0000727105797190832,
+        -0.000006913194718059658
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.002668689960823662,
+      "interval": [
+        -0.007788934016502514,
+        0.0018028847853559426
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Dynamic chain J=4|PINN local closure": {
+      "difference": -0.005167909512189529,
+      "interval": [
+        -0.014257734883828825,
+        0.0004398395878424622
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Dynamic chain J=4|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.007782053853234622,
+      "interval": [
+        -0.012870891659887073,
+        -0.0039621259694367075
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|Chain + full second-order source": {
+      "difference": -0.00839525442184139,
+      "interval": [
+        -0.013558455100187558,
+        -0.004449738429264167
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|relaxing_flux": {
+      "difference": -0.017081970449469613,
+      "interval": [
+        -0.024530137615792032,
+        -0.010706238046715043
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|Chain-closed q equation": {
+      "difference": -0.018408750304474666,
+      "interval": [
+        -0.02597455749617821,
+        -0.011846411946254088
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.01977589280239656,
+      "interval": [
+        -0.029470312192768005,
+        -0.013162309467507486
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|Linear kernel (local lambda)": {
+      "difference": -0.06798978501432537,
+      "interval": [
+        -0.09248973714622251,
+        -0.04804623005042953
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|closures-LinearKernel": {
+      "difference": -0.10225321075619559,
+      "interval": [
+        -0.1362999178920984,
+        -0.07203089283805567
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|closures-FluxLimited": {
+      "difference": -0.12202047098112215,
+      "interval": [
+        -0.147268954295144,
+        -0.1001424842153664
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Dynamic chain J=4|closures-Fourier": {
+      "difference": -0.17048066999968176,
+      "interval": [
+        -0.257560631177106,
+        -0.11026305695463014
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|Chain + q^2/p, in-loop tuned (beta, g, d)": {
+      "difference": -0.0026312744739889864,
+      "interval": [
+        -0.007742976001143871,
+        0.0018355945445457772
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|PINN local closure": {
+      "difference": -0.005130494025354853,
+      "interval": [
+        -0.014203616351614953,
+        0.00047982834457054686
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.007744638366399947,
+      "interval": [
+        -0.012833716991737694,
+        -0.0039363921308744046
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|Chain + full second-order source": {
+      "difference": -0.008357838935006714,
+      "interval": [
+        -0.013523770968442084,
+        -0.004411213747955409
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|relaxing_flux": {
+      "difference": -0.017044554962634937,
+      "interval": [
+        -0.02446359151360156,
+        -0.010686383180863745
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|Chain-closed q equation": {
+      "difference": -0.01837133481763999,
+      "interval": [
+        -0.025939729014712695,
+        -0.011840154081532103
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.019738477315561883,
+      "interval": [
+        -0.029424619110581994,
+        -0.013141448026716641
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|Linear kernel (local lambda)": {
+      "difference": -0.06795236952749069,
+      "interval": [
+        -0.0924353950551216,
+        -0.04801817734089181
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|closures-LinearKernel": {
+      "difference": -0.1022157952693609,
+      "interval": [
+        -0.13626809266994167,
+        -0.07199003431600966
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|closures-FluxLimited": {
+      "difference": -0.12198305549428747,
+      "interval": [
+        -0.14720900772422402,
+        -0.10013092208174158
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "5-moment chain (q, r-r_M evolved)|closures-Fourier": {
+      "difference": -0.1704432545128471,
+      "interval": [
+        -0.25751439050117,
+        -0.11023193682904239
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|PINN local closure": {
+      "difference": -0.0024992195513658666,
+      "interval": [
+        -0.008708626766297493,
+        0.0011371012414393051
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.00511336389241096,
+      "interval": [
+        -0.009172776615623312,
+        -0.002159164043640396
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|Chain + full second-order source": {
+      "difference": -0.005726564461017727,
+      "interval": [
+        -0.010189713971594731,
+        -0.00247629451928286
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|relaxing_flux": {
+      "difference": -0.01441328048864595,
+      "interval": [
+        -0.022604582703710414,
+        -0.008265349333380474
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|Chain-closed q equation": {
+      "difference": -0.015740060343651004,
+      "interval": [
+        -0.024180566953401414,
+        -0.009452713568838441
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.017107202841572897,
+      "interval": [
+        -0.024991435011913015,
+        -0.011623945206858654
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|Linear kernel (local lambda)": {
+      "difference": -0.0653210950535017,
+      "interval": [
+        -0.08840587393004067,
+        -0.04666755666357739
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|closures-LinearKernel": {
+      "difference": -0.09958452079537192,
+      "interval": [
+        -0.1332034891752203,
+        -0.06979974796852198
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|closures-FluxLimited": {
+      "difference": -0.11935178102029848,
+      "interval": [
+        -0.1469674786729539,
+        -0.09603601077164751
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + q^2/p, in-loop tuned (beta, g, d)|closures-Fourier": {
+      "difference": -0.16781198003885808,
+      "interval": [
+        -0.25451235042893083,
+        -0.10836895640460871
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|Chain q eq., depth kernel, source vt, corrected source": {
+      "difference": -0.0026141443410450937,
+      "interval": [
+        -0.006739956412268369,
+        0.0030986361657439937
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "PINN local closure|Chain + full second-order source": {
+      "difference": -0.003227344909651861,
+      "interval": [
+        -0.007632353298568771,
+        0.0025784719410371867
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "PINN local closure|relaxing_flux": {
+      "difference": -0.011914060937280084,
+      "interval": [
+        -0.01913349579897901,
+        -0.0049569002560518
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|Chain-closed q equation": {
+      "difference": -0.013240840792285137,
+      "interval": [
+        -0.020530004374861157,
+        -0.006197120401685321
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.01460798329020703,
+      "interval": [
+        -0.02195948005018571,
+        -0.007605515564076867
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|Linear kernel (local lambda)": {
+      "difference": -0.06282187550213583,
+      "interval": [
+        -0.08207726711948989,
+        -0.04573415389333558
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|closures-LinearKernel": {
+      "difference": -0.09708530124400605,
+      "interval": [
+        -0.12808162732717995,
+        -0.06858998113101812
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|closures-FluxLimited": {
+      "difference": -0.11685256146893261,
+      "interval": [
+        -0.14311450191422453,
+        -0.09398237322173385
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "PINN local closure|closures-Fourier": {
+      "difference": -0.16531276048749222,
+      "interval": [
+        -0.24765424435575886,
+        -0.10777022163577882
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|Chain + full second-order source": {
+      "difference": -0.0006132005686067671,
+      "interval": [
+        -0.0013012343553422628,
+        -0.00013382375517421972
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|relaxing_flux": {
+      "difference": -0.00929991659623499,
+      "interval": [
+        -0.013823721611619728,
+        -0.0057930195903626745
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|Chain-closed q equation": {
+      "difference": -0.010626696451240043,
+      "interval": [
+        -0.01550921570078726,
+        -0.00683587082700424
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.011993838949161936,
+      "interval": [
+        -0.01892121029703985,
+        -0.006688681943202127
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|Linear kernel (local lambda)": {
+      "difference": -0.060207731161090745,
+      "interval": [
+        -0.08070032336753569,
+        -0.04350701080301492
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|closures-LinearKernel": {
+      "difference": -0.09447115690296096,
+      "interval": [
+        -0.1252485176214582,
+        -0.0671111484549402
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|closures-FluxLimited": {
+      "difference": -0.11423841712788751,
+      "interval": [
+        -0.13909087256355696,
+        -0.09282303655475005
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain q eq., depth kernel, source vt, corrected source|closures-Fourier": {
+      "difference": -0.16269861614644712,
+      "interval": [
+        -0.24679885036340557,
+        -0.10538408799460872
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|relaxing_flux": {
+      "difference": -0.008686716027628223,
+      "interval": [
+        -0.012733945003140736,
+        -0.005493347282377911
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|Chain-closed q equation": {
+      "difference": -0.010013495882633276,
+      "interval": [
+        -0.014473849953664894,
+        -0.006507433845025818
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.01138063838055517,
+      "interval": [
+        -0.01864258151233628,
+        -0.005648462526502935
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|Linear kernel (local lambda)": {
+      "difference": -0.05959453059248398,
+      "interval": [
+        -0.07982323711691341,
+        -0.043192506158417944
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|closures-LinearKernel": {
+      "difference": -0.0938579563343542,
+      "interval": [
+        -0.12417686096667764,
+        -0.06688511728930002
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|closures-FluxLimited": {
+      "difference": -0.11362521655928076,
+      "interval": [
+        -0.13817194309953632,
+        -0.09258442508336391
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain + full second-order source|closures-Fourier": {
+      "difference": -0.16208541557784037,
+      "interval": [
+        -0.24616895394419192,
+        -0.10510726329815448
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "relaxing_flux|Chain-closed q equation": {
+      "difference": -0.001326779855005053,
+      "interval": [
+        -0.0022202660028083476,
+        -0.0006130747240741528
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "relaxing_flux|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.002693922352926946,
+      "interval": [
+        -0.010610542778765752,
+        0.005245360037668106
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "relaxing_flux|Linear kernel (local lambda)": {
+      "difference": -0.050907814564855755,
+      "interval": [
+        -0.06865961944780768,
+        -0.0369728082289298
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "relaxing_flux|closures-LinearKernel": {
+      "difference": -0.08517124030672597,
+      "interval": [
+        -0.11221802321131233,
+        -0.06069004175936445
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "relaxing_flux|closures-FluxLimited": {
+      "difference": -0.10493850053165253,
+      "interval": [
+        -0.12598538313440122,
+        -0.08661513773631331
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "relaxing_flux|closures-Fourier": {
+      "difference": -0.15339869955021213,
+      "interval": [
+        -0.23386360734682013,
+        -0.09900634626197884
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain-closed q equation|learned kernel v2 + drive-rate term (stateless, uses t)": {
+      "difference": -0.001367142497921893,
+      "interval": [
+        -0.009339814046930402,
+        0.006491690729085041
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "Chain-closed q equation|Linear kernel (local lambda)": {
+      "difference": -0.0495810347098507,
+      "interval": [
+        -0.06696853568982566,
+        -0.035830821015573604
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain-closed q equation|closures-LinearKernel": {
+      "difference": -0.08384446045172092,
+      "interval": [
+        -0.11093015314129628,
+        -0.059359468193819036
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain-closed q equation|closures-FluxLimited": {
+      "difference": -0.10361172067664748,
+      "interval": [
+        -0.12417715894221532,
+        -0.08562744343942905
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Chain-closed q equation|closures-Fourier": {
+      "difference": -0.1520719196952071,
+      "interval": [
+        -0.2321713903921938,
+        -0.097835021604693
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "learned kernel v2 + drive-rate term (stateless, uses t)|Linear kernel (local lambda)": {
+      "difference": -0.04821389221192881,
+      "interval": [
+        -0.06941076243230765,
+        -0.031597802008027975
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "learned kernel v2 + drive-rate term (stateless, uses t)|closures-LinearKernel": {
+      "difference": -0.08247731795379903,
+      "interval": [
+        -0.11524988886429859,
+        -0.05437280986190573
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "learned kernel v2 + drive-rate term (stateless, uses t)|closures-FluxLimited": {
+      "difference": -0.10224457817872559,
+      "interval": [
+        -0.1274184156614383,
+        -0.07863514082137821
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "learned kernel v2 + drive-rate term (stateless, uses t)|closures-Fourier": {
+      "difference": -0.1507047771972852,
+      "interval": [
+        -0.23482337009027596,
+        -0.09389786561056507
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Linear kernel (local lambda)|closures-LinearKernel": {
+      "difference": -0.03426342574187022,
+      "interval": [
+        -0.051993766657811705,
+        -0.02060032564542917
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Linear kernel (local lambda)|closures-FluxLimited": {
+      "difference": -0.054030685966796776,
+      "interval": [
+        -0.07395193288862463,
+        -0.032823846500123106
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "Linear kernel (local lambda)|closures-Fourier": {
+      "difference": -0.10249088498535638,
+      "interval": [
+        -0.1663104137572005,
+        -0.06139767673864029
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "closures-LinearKernel|closures-FluxLimited": {
+      "difference": -0.01976726022492656,
+      "interval": [
+        -0.04331334097379397,
+        0.006531028346885899
+      ],
+      "tie": true,
+      "groups": 16
+    },
+    "closures-LinearKernel|closures-Fourier": {
+      "difference": -0.06822745924348617,
+      "interval": [
+        -0.12669264841859867,
+        -0.033663611603352475
+      ],
+      "tie": false,
+      "groups": 16
+    },
+    "closures-FluxLimited|closures-Fourier": {
+      "difference": -0.04846019901855961,
+      "interval": [
+        -0.12210063327450396,
+        0.00025938008582516547
+      ],
+      "tie": true,
+      "groups": 16
+    }
+  },
+  "tied_with": {
+    "coarse_kinetic_solve": [],
+    "Hybrid chain (a_q=2, a_tail=2)": [
+      "Dynamic chain J=6, linear tail",
+      "5-moment chain, T-gradient source"
+    ],
+    "Dynamic chain J=6, linear tail": [
+      "Hybrid chain (a_q=2, a_tail=2)",
+      "5-moment chain, T-gradient source"
+    ],
+    "5-moment chain, T-gradient source": [
+      "Hybrid chain (a_q=2, a_tail=2)",
+      "Dynamic chain J=6, linear tail"
+    ],
+    "six_moment_chain": [
+      "Dynamic chain J=4",
+      "5-moment chain (q, r-r_M evolved)",
+      "Chain + q^2/p, in-loop tuned (beta, g, d)",
+      "PINN local closure"
+    ],
+    "Dynamic chain J=4": [
+      "six_moment_chain",
+      "Chain + q^2/p, in-loop tuned (beta, g, d)",
+      "PINN local closure"
+    ],
+    "5-moment chain (q, r-r_M evolved)": [
+      "six_moment_chain",
+      "Chain + q^2/p, in-loop tuned (beta, g, d)",
+      "PINN local closure"
+    ],
+    "Chain + q^2/p, in-loop tuned (beta, g, d)": [
+      "six_moment_chain",
+      "Dynamic chain J=4",
+      "5-moment chain (q, r-r_M evolved)",
+      "PINN local closure"
+    ],
+    "PINN local closure": [
+      "six_moment_chain",
+      "Dynamic chain J=4",
+      "5-moment chain (q, r-r_M evolved)",
+      "Chain + q^2/p, in-loop tuned (beta, g, d)",
+      "Chain q eq., depth kernel, source vt, corrected source",
+      "Chain + full second-order source"
+    ],
+    "Chain q eq., depth kernel, source vt, corrected source": [
+      "PINN local closure"
+    ],
+    "Chain + full second-order source": [
+      "PINN local closure"
+    ],
+    "relaxing_flux": [
+      "learned kernel v2 + drive-rate term (stateless, uses t)"
+    ],
+    "Chain-closed q equation": [
+      "learned kernel v2 + drive-rate term (stateless, uses t)"
+    ],
+    "learned kernel v2 + drive-rate term (stateless, uses t)": [
+      "relaxing_flux",
+      "Chain-closed q equation"
+    ],
+    "Linear kernel (local lambda)": [],
+    "closures-LinearKernel": [
+      "closures-FluxLimited"
+    ],
+    "closures-FluxLimited": [
+      "closures-LinearKernel",
+      "closures-Fourier"
+    ],
+    "closures-Fourier": [
+      "closures-FluxLimited"
+    ]
+  },
+  "seed": 1097592377,
+  "resamples": 10000
+}

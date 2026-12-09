@@ -1,0 +1,145 @@
+{
+  "note": "The split of the case library: the case names of each set (heldout is the testing set), and the count of cases per level of nonlocality.",
+  "sets": {
+    "train": {
+      "cases": [
+        "train_g00_none",
+        "train_g00_poisson",
+        "train_g01_none",
+        "train_g01_poisson",
+        "train_g02_none",
+        "train_g02_poisson",
+        "train_g03_none",
+        "train_g03_poisson",
+        "train_g04_none",
+        "train_g04_poisson",
+        "train_g05_none",
+        "train_g05_poisson",
+        "train_g06_none",
+        "train_g06_poisson",
+        "train_g07_none",
+        "train_g07_poisson",
+        "train_g08_none",
+        "train_g08_poisson",
+        "train_g09_none",
+        "train_g09_poisson",
+        "train_g10_none",
+        "train_g10_poisson",
+        "train_g11_none",
+        "train_g11_poisson",
+        "train_g12_none",
+        "train_g12_poisson",
+        "train_g13_none",
+        "train_g13_poisson",
+        "train_g14_none",
+        "train_g14_poisson",
+        "train_g15_none",
+        "train_g15_poisson",
+        "train_g16_none",
+        "train_g16_poisson",
+        "train_g17_none",
+        "train_g17_poisson",
+        "train_g18_none",
+        "train_g18_poisson",
+        "train_g19_none",
+        "train_g19_poisson",
+        "train_g20_none",
+        "train_g20_poisson",
+        "train_g21_none",
+        "train_g21_poisson",
+        "train_g22_none",
+        "train_g22_poisson",
+        "train_g23_none",
+        "train_g23_poisson"
+      ]
+    },
+    "check": {
+      "cases": [
+        "check_g00_none",
+        "check_g00_poisson",
+        "check_g01_none",
+        "check_g01_poisson",
+        "check_g02_none",
+        "check_g02_poisson",
+        "check_g03_none",
+        "check_g03_poisson",
+        "check_g04_none",
+        "check_g04_poisson",
+        "check_g05_none",
+        "check_g05_poisson",
+        "check_g06_none",
+        "check_g06_poisson",
+        "check_g07_none",
+        "check_g07_poisson",
+        "check_g08_none",
+        "check_g08_poisson",
+        "check_g09_none",
+        "check_g09_poisson"
+      ]
+    },
+    "heldout": {
+      "cases": [
+        "heldout_g000_none",
+        "heldout_g000_poisson",
+        "heldout_g001_none",
+        "heldout_g001_poisson",
+        "heldout_g002_none",
+        "heldout_g002_poisson",
+        "heldout_g003_none",
+        "heldout_g003_poisson",
+        "heldout_g004_none",
+        "heldout_g004_poisson",
+        "heldout_g005_none",
+        "heldout_g005_poisson",
+        "heldout_g006_none",
+        "heldout_g006_poisson",
+        "heldout_g007_none",
+        "heldout_g007_poisson",
+        "heldout_g008_none",
+        "heldout_g008_poisson",
+        "heldout_g009_none",
+        "heldout_g009_poisson",
+        "heldout_g010_none",
+        "heldout_g010_poisson",
+        "heldout_g011_none",
+        "heldout_g011_poisson",
+        "heldout_g012_none",
+        "heldout_g012_poisson",
+        "heldout_g013_none",
+        "heldout_g013_poisson",
+        "heldout_g014_none",
+        "heldout_g014_poisson",
+        "heldout_g015_none",
+        "heldout_g015_poisson"
+      ]
+    },
+    "known_answers": {
+      "cases": [
+        "collisional_K0.10",
+        "collisional_K0.20",
+        "collisional_K0.42",
+        "collisional_K0.72"
+      ]
+    }
+  },
+  "by_regime": {
+    "check": {
+      "collisional": 6,
+      "mildly nonlocal": 2,
+      "nonlocal": 6,
+      "strongly nonlocal": 6
+    },
+    "heldout": {
+      "collisional": 4,
+      "mildly nonlocal": 9,
+      "nonlocal": 9,
+      "strongly nonlocal": 10
+    },
+    "train": {
+      "collisional": 12,
+      "mildly nonlocal": 14,
+      "nonlocal": 8,
+      "strongly nonlocal": 14
+    }
+  }
+}

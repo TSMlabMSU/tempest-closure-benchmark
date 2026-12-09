@@ -1,0 +1,12 @@
+# the organizers' code is fetched here (organizers/fetch.sh); only the checksums and the fetch script are tracked
+organizers/*
+!organizers/SHA256SUMS
+!organizers/fetch.sh
+# written by setup, score and compare
+data/public/
+results/*
+!results/testing/
+judge_log/
+entries/*/results/
+__pycache__/
+*.pyc

@@ -1,0 +1,99 @@
+{
+  "name": "check_g09_none",
+  "set": "check",
+  "group": "check_g09",
+  "grid": {
+    "shape": [
+      384
+    ]
+  },
+  "score_times": [
+    9.312948959399561,
+    18.625897918799122,
+    37.251795837598245
+  ],
+  "scored": {
+    "quantity": "T",
+    "scale": {
+      "guard_fraction": 0.05,
+      "excursion": 0.8750740646098507
+    },
+    "floor": 0.005,
+    "cost_reference": "closures.py:Fourier"
+  },
+  "checksums": {
+    "reference": "f32dc5deb3e6b00c62d93a176e411e643e5f6744421589ce2b429bf0632adec4",
+    "code": {
+      "vlb.py": "89a0c7d33eb7886657a5c648dd50cdf0d0a990b639e2c547aded511569f425e8",
+      "hotspot_spec.py": "8b5e6248fbb6c4c1a275a4165123198341f8ab3e9d4ef1b26a80dcc4358c1c01",
+      "hotspot_vlb.py": "fb208849e1c62e0e0a60b3a8d97d2198ec5055a7431deb1419202495cc03463c"
+    }
+  },
+  "problem": {
+    "family": "hotspot",
+    "regime": "strongly nonlocal",
+    "L": 511.34300808256654,
+    "nu0": 0.005146961914510273,
+    "nu_model": "const",
+    "field": "none",
+    "profile": {
+      "kind": "raised_cos_spot",
+      "shape": "one_spot",
+      "w": 50.0,
+      "Tc": 0.12492593539014923,
+      "Th": 1.0,
+      "H0": 0.012149353221963054,
+      "n_mean": 1.0,
+      "density_profile": "uniform",
+      "density_amp": 0.0
+    },
+    "units": {
+      "x": "lambda_D",
+      "t": "1/omega_p",
+      "v": "sqrt(T0/m)",
+      "n": "n0",
+      "T": "T0"
+    },
+    "ratios": {
+      "K0": 3.8857874474680223,
+      "C": 8.004742945305598,
+      "H_dim": 0.9051704515668683,
+      "W_D": null,
+      "max_local_knudsen": 6.353855243641291
+    },
+    "discrete": {
+      "field": "none",
+      "shape": "one_spot",
+      "nu_model": "const",
+      "density_profile": "uniform",
+      "heating_regime": "heated"
+    },
+    "raw_params": {
+      "w": 50.0,
+      "Tc": 0.12492593539014923,
+      "Th": 1.0,
+      "H0": 0.012149353221963054,
+      "n_mean": 1.0,
+      "t_esc": 37.251795837598245
+    },
+    "kinetic_grid": {
+      "Nx": 384,
+      "Nv": 384,
+      "vmax": 8.971814285789703,
+      "dt": 0.09312948959399561,
+      "steps_per_quarter": 100,
+      "refinement_level": 0
+    },
+    "cell": [
+      3,
+      3,
+      2
+    ],
+    "u_norm": [
+      0.7947395205049653,
+      0.8991739282234218,
+      0.6034469677112455
+    ],
+    "replay_error": 0.00020551
+  }
+}
