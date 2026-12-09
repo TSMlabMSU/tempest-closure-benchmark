@@ -225,3 +225,17 @@ class Scored(unittest.TestCase):
         self.assertEqual(status, 2)
         self.assertIn("not comparable:\n  g2a: record differs\n", text)
         self.assertNotIn("A - B", text)
+
+
+BUNDLED = Path(__file__).resolve().parents[1] / "results" / "testing"
+
+
+@unittest.skipUnless((BUNDLED / "relaxing_flux.json").exists(), "the bundled testing-set result files ship with the public repository")
+class Bundled(unittest.TestCase):
+    def test_two_bundled_result_files_compare(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = compare.main([str(BUNDLED / "relaxing_flux.json"), str(BUNDLED / "closures-Fourier.json"), "--resamples", "200"])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertIn("95% interval of A - B", out.getvalue())
+        self.assertIn("entry files n/a", out.getvalue())

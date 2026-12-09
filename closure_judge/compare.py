@@ -66,8 +66,9 @@ def main(argv):
         print(f"error: {e}")
         return 2
     for tag, r in zip("AB", res):
+        files = r.get("entry_files")      # the bundled result files of this repository carry none
         print(f"{tag}: {r['entry']}  {r['time_utc']}  set {r['set']}: {r['label']}  entry files "
-              + hashlib.sha256(json.dumps(r["entry_files"], sort_keys=True).encode()).hexdigest()[:8])
+              + ("n/a" if files is None else hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:8]))
     reasons = comparable(*res)
     if reasons:
         print("not comparable:\n" + "\n".join("  " + s for s in reasons))

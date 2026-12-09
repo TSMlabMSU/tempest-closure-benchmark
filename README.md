@@ -136,7 +136,7 @@ Put it in `entries/<name>/` and run `python -m closure_judge score entries/<name
 
 **5. Remake the image.** `python figure/make_figure.py` redraws the stored scores of `figure/testing_map_data.csv` alone into `figure/testing_map.png` and `.pdf`, overwriting both; it needs only matplotlib.
 
-## Licence (proposed)
+## Licence
 
 Code (`closure_judge/`, `tests/`, the closures and their weight files, `figure/make_figure.py`, `organizers/fetch.sh`, `organizers/SHA256SUMS`): MIT (`LICENSE`). Data, image and text (`data/`, `results/`, the image, its caption and table, the cards, this README and `docs/`): CC BY 4.0 (`LICENSE-DATA.md`). Copyright holder: the TEMPEST closure benchmark authors. The organizers' sprint code is not part of this repository.
 
