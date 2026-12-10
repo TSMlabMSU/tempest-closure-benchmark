@@ -316,7 +316,7 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <section id="judged" class="block">
 <h2>2. How a closure is judged</h2>
 <ul class="lines">
-<li>Each case runs twice from the same start: the kinetic code follows every electron speed (the reference), the fluid code follows density, flow and temperature with the closure, and the two temperatures are compared at three times.</li>
+<li>Each case runs twice from the same start: the kinetic code follows every electron speed (the reference), the fluid code follows density, flow and temperature with the closure, and the two temperatures are compared at three times, set per case from the time heat takes to leave the spot, not one fixed time for all cases.</li>
 <li>The kinetic code follows electrons in one space and one velocity direction, on fixed ions, with a simplified collision model (Lenard–Bernstein, also called Dougherty) and, in half of the cases, the self-consistent electric field; half of the cases use a constant collision rate, half a Coulomb-like rate that falls in hot, thin plasma.</li>
 <li>A case's error is the temperature mismatch relative to the reference profile's spread, held between 0.005 and 1: 1 is about as wrong as a flat profile, and differences near 0.005 do not order closures. A method's error is the geometric mean over its cases.</li>
 <li>Two methods are tied when the 95% interval of their difference in error includes zero.</li>
@@ -477,6 +477,16 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <li><b>Not run</b> with the Coulomb collision rate, which changes with density and temperature: this version refuses those 16 testing cases. It stops a case as failed if \(F_4\) falls below its floor, the plasma cools below half its coldest starting temperature, or the allowed time step falls below a tenth of its starting value.</li>
 <li><b>Published:</b> the Gaussian packet (<a href="https://doi.org/10.1103/RevModPhys.15.1">Chandrasekhar 1943</a>, <a href="https://doi.org/10.1063/1.2746779">Dougherty 1964</a>) and summing sources against it. <b>Ours:</b> doing this inside a nonlinear fluid code, each pair on its own path.</li>
 </ol>
+<p class="steps-h"><b>Quick facts</b></p>
+<ul class="steps">
+<li><b>Kinetic data:</b> none at run time; none fitted, but two training cases chose how often \(F_4\) is evaluated and run logs set the stops.</li>
+<li><b>A network?</b> No: equations with fixed numbers.</li>
+<li><b>Memory:</b> it keeps an explicit record of the past: besides the heat flow, five fields of the grid's length (seven with the field on) for every accepted time step, never trimmed, so memory grows with the run.</li>
+<li><b>Where it enters:</b> the heat-flow equation is kept exact, and the missing piece \(F_4\) enters through its slope.</li>
+<li><b>Start:</b> the heat flow and \(F_4\) start at zero.</li>
+<li><b>One version for every case:</b> yes, the same settings for all cases, except that it does not run the 16 Coulomb-rate cases.</li>
+<li><b>Cost:</b> 4.74 times the run time of Fourier's law.</li>
+</ul>
 <p class="score">Testing error 0.0050 on its 16 constant-rate cases · not ranked · run time 4.74 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-six" data-model="six-moment chain"><summary>Model: six-moment chain <span class="kind k-proposed">ours: extends published work</span></summary><div class="a"><p class="one"><b>It follows the heat flow and two further measures of the shape of the electrons' speeds, each with its own simplified equation, and replaces everything beyond them with a damping of the last one, smoothed over nearby space.</b></p><p class="tagline">Extends <a href="https://doi.org/10.1063/1.860014">Hammett, Dorland, Perkins 1992</a>, with the damping computed as in <a href="https://doi.org/10.1063/1.4876617">Dimits, Joseph, Umansky 2014</a>.</p><p class="detail">We added a rescaling that keeps it stable and one tuned term (three numbers).</p><div class="mcard"><div class="mvis">
@@ -491,6 +501,16 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <li><b>Not exact:</b> with the dropped terms, in the fourth moment's balance the heat flow times the temperature slope has coefficient +4 where the exact value is −2. The starting rate profile does not move with the flow. The damping has no memory. Its error is largest in strongly nonlocal cases with the field off; its worst testing case, of that kind, has 0.0794.</li>
 <li><b>Published:</b> the chain (<a href="https://doi.org/10.1063/1.860014">Hammett, Dorland, Perkins 1992</a>), its steady collisional response (<a href="https://doi.org/10.1002/ctpp.201610043">Joseph, Dimits 2016</a>) and the smoothing-solve sum (<a href="https://doi.org/10.1063/1.4876617">Dimits, Joseph, Umansky 2014</a>). <b>Ours:</b> the rate rescaling and the empirical term.</li>
 </ol>
+<p class="steps-h"><b>Quick facts</b></p>
+<ul class="steps">
+<li><b>Kinetic data:</b> none at run time; in development, six numbers come from linear theory and three were picked on six training cases.</li>
+<li><b>A network?</b> No: equations with fixed numbers.</li>
+<li><b>Memory:</b> no time history, but it keeps the starting collision-rate profile; three extra fields evolve by their own equations.</li>
+<li><b>Where it enters:</b> it keeps the chain's equations for the three carried measures (with the changes of step 2) and replaces all above the last by a damping of it.</li>
+<li><b>Start:</b> the three extra fields start at zero.</li>
+<li><b>One version for every case:</b> yes, the same fixed numbers for all cases.</li>
+<li><b>Cost:</b> 1.49 times the run time of Fourier's law.</li>
+</ul>
 <p class="score">Testing error 0.0160 · rank 4 · tied with ranks 5, 6, 7 and 8 · run time 1.49 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-relax" data-model="relaxing flux"><summary>Model: relaxing flux <span class="kind k-proposed">ours: similar to published work</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation, driven by the temperature slope, and also pulls it toward three averaged copies of itself, so the heat flow at a place reflects the slopes around it too.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1063/1.5063916">Wang, Zhu, Xu, Li 2019</a>.</p><p class="detail">One averaging recipe at three distances (0.03, 0.17 and 0.6 flight lengths); its six settings come from theory alone.</p><div class="mcard"><div class="mvis">
@@ -513,6 +533,16 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 
 <li><b>Published:</b> the long-wave form (<a href="https://doi.org/10.1103/PhysRev.148.766">Guyer, Krumhansl 1966</a>), many-pole closures (<a href="https://doi.org/10.1063/1.5063916">Wang, Zhu, Xu, Li 2019</a>) and smoothing-solve sums fitted to the conductivity (<a href="https://doi.org/10.1063/1.4876617">Dimits, Joseph, Umansky 2014</a>). <b>Ours:</b> the pull toward smoothed copies, with that constraint.</li>
 </ol>
+<p class="steps-h"><b>Quick facts</b></p>
+<ul class="steps">
+<li><b>Kinetic data:</b> none at run time; its six numbers come from linear theory, and this version was chosen over its variants on training scores.</li>
+<li><b>A network?</b> No: equations with fixed numbers.</li>
+<li><b>Memory:</b> no record of the past; it carries one extra field, the heat flow, that evolves by its own equation.</li>
+<li><b>Where it enters:</b> in the heat-flow equation, in place of the fourth moment's slope, as a pull toward smoothed copies.</li>
+<li><b>Start:</b> the heat flow starts at zero.</li>
+<li><b>One version for every case:</b> yes, the same fixed numbers for all cases.</li>
+<li><b>Cost:</b> 0.65 times the run time of Fourier's law.</li>
+</ul>
 <p class="score">Testing error 0.0348 · rank 11 · tied with rank 13 · run time 0.65 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-coarse" data-model="coarse kinetic solve"><summary>Model: coarse kinetic solve <span class="kind k-not-a-closure">not a closure</span></summary><div class="a"><p class="one"><b>It follows the electrons' speeds directly, as the reference code does, but with only a few dozen speed values.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1063/1.5001079">Brodrick et al. 2017</a> and <a href="https://doi.org/10.1137/07069479X">Lemou, Mieussens 2008</a>.</p><p class="detail">Not a shortcut for the heat flow, so it is shown apart for comparison.</p><div class="mcard"><div class="mvis">
