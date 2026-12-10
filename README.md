@@ -2,7 +2,7 @@
 
 Preliminary; corrections welcome.
 
-A short interactive explainer of what this is, how closures are judged, each model and the results: https://tsmlabmsu.github.io/tempest-closure-benchmark/
+A short interactive explainer of what this is, how closures are judged, each model and the results: https://tsmlabmsu.com/tempest-closure-benchmark/
 
 This repository holds a judge for heat-flux closures, a library of 100 test cases with their kinetic reference runs, three proposed closures, and the scores of these and of existing closures on 32 testing cases. Everything here runs on a laptop with Python, NumPy and SciPy (matplotlib for the image), once the organizers' sprint code has been fetched by one command (step 1 below; it needs a network connection once).
 
