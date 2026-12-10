@@ -251,7 +251,6 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <header class="top">
 <h1>Heat-flux closures for a plasma hot spot: what we did</h1>
 <p class="lede">We built a judge that runs a heat-flux closure inside the organizers' fluid code and compares its temperature with kinetic reference runs. We scored our three closures, the organizers' baselines and the existing closures on 32 testing cases. The most accurate closures make about one eighteenth of the error of Fourier's law (0.0106 against 0.1882); the three most accurate are existing closures and are tied. Ours: the six-moment chain is fourth of 17 (0.0160); the relaxing flux is eleventh; the flight path reaches the error floor on the 16 cases it can run and is not ranked. Preliminary; corrections welcome.</p>
-<div class="searchbar"><input id="q" type="search" placeholder="Find a model by name: flight path, chain, kernel…" aria-label="Find a model by name"><span id="qcount"></span></div>
 <nav class="jump"><a href="#built">1. What we built and why</a><a href="#judged">2. How a closure is judged</a><a href="#results">3. What came out</a><a href="#keep">4. Keep in mind, and rerun it</a></nav>
 </header>
 
@@ -456,61 +455,25 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <li>The coarse kinetic solve is not a closure and is shown for comparison; the public ranking file lists it first.</li>
 <li>The existing closures ran unchanged, not retrained or retuned; ours were developed on this library's training cases, which can favour ours.</li>
 </ul>
-<div class="hscroll"><table id="rank">
-<thead><tr><th data-k="rank" data-t="n" aria-sort="ascending">Rank</th><th data-k="name">Method</th><th data-k="kind">Kind</th><th data-k="err" data-t="n">Testing error</th><th data-k="ratio" data-t="n">Error ÷ Fourier's</th><th data-k="cost" data-t="n">Run time ÷ Fourier's</th><th>Tied with</th></tr></thead>
-<tbody></tbody></table></div>
 <p class="note">Also not ranked: Grad's four-moment closure and Quasi-steady (did not finish every case) and learned kernel v2 + MLP ensemble (failed the mirror check).</p>
-<p class="note">Two methods are tied when the 95% interval of their difference in error, from 10,000 resamplings of the 16 pairs of testing cases, includes zero. Ranks 5 and 6 have the same rounded error but are not tied, because one stays ahead in the resampling.</p>
+<p class="note">Two methods are tied when the 95% interval of their difference in error, from 10,000 resamplings of the 16 pairs of testing cases, includes zero.</p>
 <figure class="mapfig"><div class="hscroll"><svg id="mapsvg" class="dense" viewBox="0 0 760 500" width="760" height="500" role="img" aria-label="Testing error against run time relative to Fourier's law for every method shown."></svg></div>
 <p id="maptip" class="tip"></p>
 <ol class="chainkey" id="chainkey"></ol>
 <p class="maplegend"><span><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="var(--base)"/></svg>baselines</span><span><svg width="14" height="14" aria-hidden="true"><path d="M7,1 L13,13 L1,13 Z" fill="var(--exist)"/></svg>existing</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--ink)"/></svg>ours</span><span><svg width="14" height="14" aria-hidden="true"><path d="M7,1 L13,7 L7,13 L1,7 Z" fill="var(--grey)"/></svg>not a closure</span></p>
 <figcaption>Testing error against run time (run time relative to Fourier's law); run time measured on four training cases.</figcaption></figure>
 <h3 class="cards-h" id="models">Every model at a glance</h3>
-<div class="hscroll"><table id="overview"><thead><tr><th>Model</th><th>In one plain sentence</th><th>Testing error</th></tr></thead>
-<tbody><tr class="og"><th colspan="3">Baselines</th></tr>
-<tr data-card="m-fourier"><td><a href="#m-fourier" data-card="m-fourier">Fourier's law</a></td><td>Heat flows down the temperature slope at each place, more where the slope is steeper, and nothing far away or earlier matters.</td><td>0.1882 (rank 17)</td></tr>
-<tr data-card="m-fluxlim"><td><a href="#m-fluxlim" data-card="m-fluxlim">Flux-limited</a></td><td>Heat flows down the local temperature slope but never exceeds a tenth of what the electrons would carry if they all streamed freely.</td><td>0.1398 (rank 16)</td></tr>
-<tr data-card="m-linkern"><td><a href="#m-linkern" data-card="m-linkern">Linear kernel</a></td><td>The heat flow set by the local temperature slope, smoothed over nearby space with one flight length for the whole box.</td><td>0.1200 (rank 15)</td></tr>
-<tr data-card="m-grad"><td><a href="#m-grad" data-card="m-grad">Grad's four-moment closure</a></td><td>It gives the heat flow its own equation, so the heat flow builds up and dies away over the time between collisions but still depends only on the conditions at each place.</td><td>not ranked: did not finish 10 of 32</td></tr>
-</tbody>
-<tbody><tr class="og"><th colspan="3">Existing closures</th></tr>
-<tr data-card="m-hybrid"><td><a href="#m-hybrid" data-card="m-hybrid">Hybrid chain</a></td><td>It follows the heat flow and one further measure of the shape of the electrons' speeds, estimates the rest by smoothing over nearby space, and, where there are more very fast electrons than at equilibrium, strengthens that estimate and adds damping of the heat flow.</td><td>0.0106 (rank 1)</td></tr>
-<tr data-card="m-lin6"><td><a href="#m-lin6" data-card="m-lin6">Dynamic chain J=6, linear tail</a></td><td>It follows the heat flow and three further measures of the shape of the electrons' speeds, each pushed by the ones on either side of it, and estimates what lies beyond the last from small-ripple theory.</td><td>0.0110 (rank 2)</td></tr>
-<tr data-card="m-chain5t"><td><a href="#m-chain5t" data-card="m-chain5t">5-moment chain, T-gradient source</a></td><td>It follows the heat flow and one further shape measure, and estimates the next from that measure and the temperature slope, smoothed over nearby space.</td><td>0.0116 (rank 3)</td></tr>
-<tr data-card="m-dyn4"><td><a href="#m-dyn4" data-card="m-dyn4">Dynamic chain J=4</a></td><td>The same idea with one further measure beyond the heat flow.</td><td>0.0178 (rank 5)</td></tr>
-<tr data-card="m-chain5"><td><a href="#m-chain5" data-card="m-chain5">5-moment chain (q, r-r_M evolved)</a></td><td>It follows the heat flow and one further shape measure and estimates the next by smoothing that measure's slope over nearby space.</td><td>0.0178 (rank 6)</td></tr>
-<tr data-card="m-tuned"><td><a href="#m-tuned" data-card="m-tuned">Chain + q²/p, in-loop tuned</a></td><td>It gives the heat flow its own equation, estimates the missing piece by smoothing the heat flow's slope over nearby space, and adds a term by which the heat flow carries itself along.</td><td>0.0204 (rank 7)</td></tr>
-<tr data-card="m-pinn"><td><a href="#m-pinn" data-card="m-pinn">PINN local closure</a></td><td>It gives the heat flow its own equation and lets a small neural network, which sees only the conditions at each place, add spreading and damping.</td><td>0.0229 (rank 8)</td></tr>
-<tr data-card="m-depth"><td><a href="#m-depth" data-card="m-depth">Chain q eq., depth kernel</a></td><td>It gives the heat flow its own equation and estimates the missing piece by a smoothing in which distance is counted in collisions, so it reaches farther through hot, thin plasma.</td><td>0.0255 (rank 9)</td></tr>
-<tr data-card="m-burnett"><td><a href="#m-burnett" data-card="m-burnett">Chain + full second-order source</a></td><td>The same as the chain-closed q equation below, plus extra terms for a plasma whose temperature and density vary from place to place.</td><td>0.0262 (rank 10)</td></tr>
-<tr data-card="m-chainclosed"><td><a href="#m-chainclosed" data-card="m-chainclosed">Chain-closed q equation</a></td><td>It gives the heat flow its own equation and estimates the missing piece by smoothing the heat flow's slope over nearby space, each place using its own flight length.</td><td>0.0362 (rank 12)</td></tr>
-<tr data-card="m-learned"><td><a href="#m-learned" data-card="m-learned">Learned kernel v2 + drive-rate term</a></td><td>It smooths over nearby space both the heat flow set by the local temperature slope and its rate of change, allows for how long the run has been going, and adds corrections fitted to kinetic runs.</td><td>0.0375 (rank 13)</td></tr>
-<tr data-card="m-localkern"><td><a href="#m-localkern" data-card="m-localkern">Linear kernel (local lambda)</a></td><td>The heat flow set by the local temperature slope, smoothed over nearby space with each place using its own flight length.</td><td>0.0858 (rank 14)</td></tr>
-<tr data-card="m-quasi"><td><a href="#m-quasi" data-card="m-quasi">Quasi-steady</a></td><td>The heat flow set by the local temperature slope, corrected for the plasma's own motion, assuming the heat flow settles at once to the plasma's present state.</td><td>not ranked: did not finish 5 of 32</td></tr>
-<tr data-card="m-mlp"><td><a href="#m-mlp" data-card="m-mlp">Learned kernel v2 + MLP ensemble</a></td><td>The same, plus a small neural-network correction at each place.</td><td>not ranked: failed the mirror check</td></tr>
-</tbody>
-<tbody><tr class="og"><th colspan="3">Proposed</th></tr>
-<tr data-card="m-six"><td><a href="#m-six" data-card="m-six">Six-moment chain</a></td><td>It follows the heat flow and two further measures of the shape of the electrons' speeds, each with its own simplified equation, and replaces everything beyond them with a damping of the last one, spread over a few flight lengths.</td><td>0.0160 (rank 4)</td></tr>
-<tr data-card="m-relax"><td><a href="#m-relax" data-card="m-relax">Relaxing flux</a></td><td>It gives the heat flow its own equation, driven by the temperature slope, and also pulls it toward three averaged copies of itself, so the heat flow at a place reflects the slopes around it too.</td><td>0.0348 (rank 11)</td></tr>
-<tr data-card="m-flight"><td><a href="#m-flight" data-card="m-flight">Flight path</a></td><td>It gives the heat flow its own equation and fills in the one missing piece by adding up what electrons sent out earlier from every other place still carry when they arrive, so heat can show up ahead of the hot region.</td><td>0.0050 on its 16 constant-rate cases; not ranked</td></tr>
-</tbody>
-<tbody><tr class="og"><th colspan="3">Shown apart: not a closure</th></tr>
-<tr data-card="m-coarse"><td><a href="#m-coarse" data-card="m-coarse">Coarse kinetic solve</a></td><td>It follows the electrons' speeds directly, as the reference code does, but with only a few dozen speed values.</td><td>0.0056 (not a closure)</td></tr>
-</tbody>
-</table></div>
-
 <div id="gallery"></div>
 <div id="cards">
 <details class="qa model" id="m-flight" data-model="flight path"><summary>Model: flight path <span class="kind k-proposed">ours: similar to published work</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation and fills in the one missing piece by adding up what electrons sent out earlier from every other place still carry when they arrive, so heat can show up ahead of the hot region.</b></p><p class="tagline">Similar to: following electrons along their paths (<a href="https://doi.org/10.1063/1.2963078">Manheimer, Colombant, Goncharov 2008</a>) and kernels that change in time (<a href="https://arxiv.org/abs/2506.16619">Luo et al. 2025</a>).</p><p class="detail">Exact only when the collision rate is constant, so it runs 16 of the 32 testing cases.</p><div class="mcard"><div class="mvis">
 <svg id="fp-svg" class="fpsk" viewBox="0 0 320 230" width="320" height="230" role="img" aria-label="A temperature slope on the left sends out puffs of electrons at earlier times; each puff travels right, spreads and fades; at one marked place the puffs that have arrived are added up."></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0050 on its 16 constant-rate cases · not ranked.</p>
+<p class="score">Testing error 0.0050 on its 16 constant-rate cases · not ranked · run time 4.74 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-six" data-model="six-moment chain"><summary>Model: six-moment chain <span class="kind k-proposed">ours: extends published work</span></summary><div class="a"><p class="one"><b>It follows the heat flow and two further measures of the shape of the electrons' speeds, each with its own simplified equation, and replaces everything beyond them with a damping of the last one, spread over a few flight lengths.</b></p><p class="tagline">Extends <a href="https://doi.org/10.1063/1.860014">Hammett, Dorland, Perkins 1992</a>, with the damping computed as in <a href="https://doi.org/10.1063/1.4876617">Dimits, Joseph, Umansky 2014</a>.</p><p class="detail">We added a rescaling that keeps it stable and one tuned term (three numbers).</p><div class="mcard"><div class="mvis">
 <svg class="lad anim" viewBox="0 0 320 258" width="320" height="258" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="218" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="237" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="116" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect class="rung" style="animation-delay:600ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 2</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">replaced by a damping</text><text x="220" y="203" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="135" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0160 · rank 4 · tied with ranks 5, 6, 7 and 8.</p>
+<p class="score">Testing error 0.0160 · rank 4 · tied with ranks 5, 6, 7 and 8 · run time 1.49 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-relax" data-model="relaxing flux"><summary>Model: relaxing flux <span class="kind k-proposed">ours: similar to published work</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation, driven by the temperature slope, and also pulls it toward three averaged copies of itself, so the heat flow at a place reflects the slopes around it too.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1063/1.5063916">Wang, Zhu, Xu, Li 2019</a>.</p><p class="detail">One averaging recipe at three distances (0.03, 0.17 and 0.6 flight lengths); its six settings come from theory alone.</p><div class="mcard"><div class="mvis">
 <svg id="rx-svg" class="rx" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A spiky heat-flux profile relaxing toward smoother copies of itself.">
@@ -522,7 +485,7 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 </svg>
 
 </div><div class="mtxt">
-<p class="score">Testing error 0.0348 · rank 11 · tied with rank 13.</p>
+<p class="score">Testing error 0.0348 · rank 11 · tied with rank 13 · run time 0.65 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-coarse" data-model="coarse kinetic solve"><summary>Model: coarse kinetic solve <span class="kind k-not-a-closure">not a closure</span></summary><div class="a"><p class="one"><b>It follows the electrons' speeds directly, as the reference code does, but with only a few dozen speed values.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1063/1.5001079">Brodrick et al. 2017</a> and <a href="https://doi.org/10.1137/07069479X">Lemou, Mieussens 2008</a>.</p><p class="detail">Not a shortcut for the heat flow, so it is shown apart for comparison.</p><div class="mcard"><div class="mvis">
 <svg class="ck anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="The local Maxwellian with the departure g carried on a few velocity nodes.">
@@ -531,22 +494,22 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
   <text x="14" y="190" font-size="13" fill="var(--muted)">dashed: equilibrium · dots: a few speed values</text>
 </svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0056 · not a closure, not ranked.</p>
+<p class="score">Testing error 0.0056 · not a closure, not ranked · run time 2.68 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-hybrid" data-model="Hybrid chain (a_q=2, a_tail=2)"><summary>Model: Hybrid chain (a_q=2, a_tail=2) <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It follows the heat flow and one further measure of the shape of the electrons' speeds, estimates the rest by smoothing over nearby space, and, where there are more very fast electrons than at equilibrium, strengthens that estimate and adds damping of the heat flow.</b></p><p class="tagline">Extends <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1063/1.4818431">Ji, Held, Jhang 2013</a>.</p><p class="detail">The strengthening and the extra damping use two tuned settings.</p><div class="mcard"><div class="mvis">
 <svg class="lad anim" viewBox="0 0 320 224" width="320" height="224" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">smoothed, stronger off equilibrium</text><text x="220" y="169" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="101" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0106 · rank 1 · tied with ranks 2 and 3.</p>
+<p class="score">Testing error 0.0106 · rank 1 · tied with ranks 2 and 3 · run time 27.2 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-lin6" data-model="Dynamic chain J=6, linear tail"><summary>Model: Dynamic chain J=6, linear tail <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It follows the heat flow and three further measures of the shape of the electrons' speeds, each pushed by the ones on either side of it, and estimates what lies beyond the last from small-ripple theory.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1063/1.860014">Hammett, Dorland, Perkins 1992</a> and <a href="https://doi.org/10.1063/5.0252456">Issan et al. 2025</a>.</p><p class="detail">Nothing is tuned.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 292" width="320" height="292" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="252" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="271" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="218" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="237" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="150" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="116" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect class="rung" style="animation-delay:600ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 2</text><rect class="rung" style="animation-delay:900ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 3</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">estimated from the ones below</text><text x="220" y="237" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="169" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0110 · rank 2 · tied with ranks 1 and 3.</p>
+<p class="score">Testing error 0.0110 · rank 2 · tied with ranks 1 and 3 · run time 14.8 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-chain5t" data-model="5-moment chain, T-gradient source"><summary>Model: 5-moment chain, T-gradient source <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It follows the heat flow and one further shape measure, and estimates the next from that measure and the temperature slope, smoothed over nearby space.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1112/plms/s2-40.1.382">Burnett 1936</a>.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 224" width="320" height="224" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">from it and the T slope, smoothed</text><text x="220" y="169" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="101" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0116 · rank 3 · tied with ranks 1 and 2.</p>
+<p class="score">Testing error 0.0116 · rank 3 · tied with ranks 1 and 2 · run time 14.5 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-fourier" data-model="Fourier's law"><summary>Model: Fourier's law <span class="kind k-baseline">baseline</span></summary><div class="a"><p class="one"><b>Heat flows down the temperature slope at each place, more where the slope is steeper, and nothing far away or earlier matters.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRev.89.977">Spitzer, Härm 1953</a>.</p><div class="mcard"><div class="mvis">
 <svg class="fo anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front; arrows from hot to cold, longest where the slope is steepest.">
@@ -563,12 +526,12 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <svg class="fo anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front with heat-flux arrows."><path d="M10,50 L110,50 C160,50 170,150 220,150 L310,150" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="arrows" stroke="var(--base)" stroke-width="3" fill="var(--base)"><path d="M150,172 h28"/><path d="M178,166 l10,6 l-10,6 z"/><path d="M118,172 h10"/><path d="M128,168 l6,4 l-6,4 z"/><path d="M204,172 h10"/><path d="M214,168 l6,4 l-6,4 z"/></g><line x1="100" y1="160" x2="230" y2="160" stroke="var(--exist)" stroke-width="2" stroke-dasharray="5 4"/><text x="234" y="164" font-size="12" fill="var(--exist)">ceiling</text><text x="14" y="40" font-size="13" fill="var(--muted)">hot</text><text x="280" y="140" font-size="13" fill="var(--muted)">cold</text><text x="14" y="194" font-size="13" fill="var(--muted)">arrows: Fourier's heat flow, capped</text></svg>
 <p class="eqlabel">\(\lvert q\rvert \le f\,q_{\text{fs}}\)</p>
 </div><div class="mtxt">
-<p class="score">Testing error 0.1398 · rank 16 · tied with ranks 15 and 17.</p>
+<p class="score">Testing error 0.1398 · rank 16 · tied with ranks 15 and 17 · run time 1.16 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-linkern" data-model="Linear kernel"><summary>Model: Linear kernel <span class="kind k-baseline">baseline</span></summary><div class="a"><p class="one"><b>The heat flow set by the local temperature slope, smoothed over nearby space with one flight length for the whole box.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.75.4405">Bychenkov et al. 1995</a> and <a href="https://doi.org/10.1063/1.859789">Epperlein, Short 1991</a>.</p><div class="mcard"><div class="mvis">
 <svg class="kern anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front; a bell-shaped kernel spreads each point's flux over its neighbours."><path d="M10,50 L110,50 C160,50 170,130 220,130 L310,130" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="bell"><path d="M110,175 C140,175 150,140 165,140 C180,140 190,175 220,175 Z" fill="var(--kin-soft)" stroke="var(--kin)" stroke-width="2"/></g><text x="14" y="40" font-size="13" fill="var(--muted)">temperature</text><text x="14" y="194" font-size="13" fill="var(--muted)">bell: slopes averaged over one flight length</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.1200 · rank 15 · tied with rank 16.</p>
+<p class="score">Testing error 0.1200 · rank 15 · tied with rank 16 · run time 2.10 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-grad" data-model="Grad's four-moment closure"><summary>Model: Grad's four-moment closure <span class="kind k-baseline">baseline</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation, so the heat flow builds up and dies away over the time between collisions but still depends only on the conditions at each place.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1002/cpa.3160020403">Grad 1949</a>.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="82" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">set to its equilibrium value</text><text x="220" y="135" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="67" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
@@ -578,49 +541,49 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <details class="qa model" id="m-dyn4" data-model="Dynamic chain J=4"><summary>Model: Dynamic chain J=4 <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>The same idea with one further measure beyond the heat flow.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1017/S0022377819000850">Hunana et al. 2019</a>.</p><div class="mcard"><div class="mvis">
 <svg class="lad anim" viewBox="0 0 320 224" width="320" height="224" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">estimated from the ones below</text><text x="220" y="169" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="101" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0178 · rank 5 · tied with ranks 4, 7 and 8.</p>
+<p class="score">Testing error 0.0178 · rank 5 · tied with ranks 4, 7 and 8 · run time 13.0 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-chain5" data-model="5-moment chain (q, r-r_M evolved)"><summary>Model: 5-moment chain (q, r-r_M evolved) <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It follows the heat flow and one further shape measure and estimates the next by smoothing that measure's slope over nearby space.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1017/S0022377819000850">Hunana et al. 2019</a>.</p><p class="detail">Nothing is tuned.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 224" width="320" height="224" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="184" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="203" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="82" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect class="rung" style="animation-delay:300ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">shape measure 1</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">from the slope below, smoothed</text><text x="220" y="169" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="101" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0178 · rank 6 · tied with ranks 4, 7 and 8.</p>
+<p class="score">Testing error 0.0178 · rank 6 · tied with ranks 4, 7 and 8 · run time 12.1 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-tuned" data-model="Chain + q^2/p, in-loop tuned (beta, g, d)"><summary>Model: Chain + q^2/p, in-loop tuned (beta, g, d) <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation, estimates the missing piece by smoothing the heat flow's slope over nearby space, and adds a term by which the heat flow carries itself along.</b></p><p class="tagline">Extends <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1063/1.4818431">Ji, Held, Jhang 2013</a>.</p><p class="detail">Three settings were tuned by running the fluid code against kinetic runs.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="82" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">smoothed slope, three tuned settings</text><text x="220" y="135" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="67" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0204 · rank 7 · tied with ranks 4, 5, 6 and 8.</p>
+<p class="score">Testing error 0.0204 · rank 7 · tied with ranks 4, 5, 6 and 8 · run time 11.8 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-pinn" data-model="PINN local closure"><summary>Model: PINN local closure <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation and lets a small neural network, which sees only the conditions at each place, add spreading and damping.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1016/j.jcp.2018.10.045">Raissi, Perdikaris, Karniadakis 2019</a> and <a href="https://doi.org/10.3934/krm.2021044">Bois et al. 2022</a>.</p><p class="detail">The network was trained on kinetic runs.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="82" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">small network terms</text><text x="220" y="135" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="67" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0229 · rank 8 · tied with ranks 4, 5, 6, 7, 9 and 10.</p>
+<p class="score">Testing error 0.0229 · rank 8 · tied with ranks 4, 5, 6, 7, 9 and 10 · run time 5.18 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-depth" data-model="Chain q eq., depth kernel, source vt, corrected source"><summary>Model: Chain q eq., depth kernel, source vt, corrected source <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation and estimates the missing piece by a smoothing in which distance is counted in collisions, so it reaches farther through hot, thin plasma.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.51.1664">Luciani, Mora, Virmont 1983</a> and <a href="https://doi.org/10.1063/1.4904906">Ji, Held 2014</a>.</p><div class="mcard"><div class="mvis">
 <svg class="kern anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front; a bell-shaped kernel spreads each point's flux over its neighbours."><path d="M10,50 L110,50 C160,50 170,130 220,130 L310,130" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="bell"><path d="M110,175 C140,175 150,140 165,140 C180,140 190,175 220,175 Z" fill="var(--kin-soft)" stroke="var(--kin)" stroke-width="2"/></g><text x="14" y="40" font-size="13" fill="var(--muted)">temperature</text><text x="14" y="194" font-size="13" fill="var(--muted)">bell: reach counted in collisions</text></svg>
 <p class="eqlabel">\(s = \int \nu\,dx\)</p>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0255 · rank 9 · tied with rank 8.</p>
+<p class="score">Testing error 0.0255 · rank 9 · tied with rank 8 · run time 65.5 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-burnett" data-model="Chain + full second-order source"><summary>Model: Chain + full second-order source <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>The same as the chain-closed q equation below, plus extra terms for a plasma whose temperature and density vary from place to place.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1112/plms/s2-40.1.382">Burnett 1936</a> and <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a>.</p><div class="mcard"><div class="mvis">
 <svg class="lad " viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="82" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">smoothed, extra slope terms</text><text x="220" y="135" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="67" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0262 · rank 10 · tied with rank 8.</p>
+<p class="score">Testing error 0.0262 · rank 10 · tied with rank 8 · run time 10.7 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-chainclosed" data-model="Chain-closed q equation"><summary>Model: Chain-closed q equation <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It gives the heat flow its own equation and estimates the missing piece by smoothing the heat flow's slope over nearby space, each place using its own flight length.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.64.3019">Hammett, Perkins 1990</a> and <a href="https://doi.org/10.1103/PhysRevLett.83.1974">Ng, Bhattacharjee, Skiff 1999</a>.</p><p class="detail">Exact for small, slowly changing ripples of any wavelength.</p><div class="mcard"><div class="mvis">
 <svg class="lad anim" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Ladder: density, flow and temperature always followed; the heat flow and further shape measures followed by this model; the next one estimated."><rect x="20" y="150" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="169" text-anchor="middle" font-size="14" fill="var(--ink)">density</text><rect x="20" y="116" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="135" text-anchor="middle" font-size="14" fill="var(--ink)">flow</text><rect x="20" y="82" width="190" height="28" rx="5" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.5"/><text x="115" y="101" text-anchor="middle" font-size="14" fill="var(--ink)">temperature</text><rect class="rung" style="animation-delay:0ms" x="20" y="48" width="190" height="28" rx="5" fill="var(--ink)"/><text x="115" y="67" text-anchor="middle" font-size="14" fill="var(--bg)">heat flow</text><rect x="20" y="14" width="190" height="28" rx="5" fill="none" stroke="var(--exist)" stroke-width="2" stroke-dasharray="6 4"/><text x="115" y="33" text-anchor="middle" font-size="12" fill="var(--exist)">smoothed slope of the heat flow</text><text x="220" y="135" font-size="12" fill="var(--muted)">always followed</text><text x="220" y="67" font-size="12" fill="var(--muted)">followed here</text><text x="220" y="33" font-size="12" fill="var(--exist)">estimated</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0362 · rank 12 · tied with rank 13.</p>
+<p class="score">Testing error 0.0362 · rank 12 · tied with rank 13 · run time 10.7 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-learned" data-model="learned kernel v2 + drive-rate term"><summary>Model: learned kernel v2 + drive-rate term <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>It smooths over nearby space both the heat flow set by the local temperature slope and its rate of change, allows for how long the run has been going, and adds corrections fitted to kinetic runs.</b></p><p class="tagline">Extends <a href="https://doi.org/10.1103/PhysRevLett.75.4405">Bychenkov et al. 1995</a> and <a href="https://doi.org/10.1017/S0022377825000285">Ingelsten et al. 2025</a>.</p><div class="mcard"><div class="mvis">
 <svg class="kern anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front; a bell-shaped kernel spreads each point's flux over its neighbours."><path d="M10,50 L110,50 C160,50 170,130 220,130 L310,130" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="bell"><path d="M110,175 C140,175 150,140 165,140 C180,140 190,175 220,175 Z" fill="var(--kin-soft)" stroke="var(--kin)" stroke-width="2"/></g><text x="14" y="40" font-size="13" fill="var(--muted)">temperature</text><g transform="translate(232,18)" stroke="var(--exist)" fill="var(--paper)" stroke-width="1.5"><path d="M10,10 L40,5 M10,10 L40,25 M10,30 L40,5 M10,30 L40,25 M40,5 L70,15 M40,25 L70,15" fill="none"/><circle cx="10" cy="10" r="5"/><circle cx="10" cy="30" r="5"/><circle cx="40" cy="5" r="5"/><circle cx="40" cy="25" r="5"/><circle cx="70" cy="15" r="5"/><text x="40" y="48" text-anchor="middle" font-size="12" fill="var(--exist)" stroke="none">network</text></g><text x="14" y="194" font-size="13" fill="var(--muted)">bell: smoothing with learned corrections</text></svg>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0375 · rank 13 · tied with ranks 11 and 12.</p>
+<p class="score">Testing error 0.0375 · rank 13 · tied with ranks 11 and 12 · run time 60.9 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-localkern" data-model="Linear kernel (local lambda)"><summary>Model: Linear kernel (local lambda) <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>The heat flow set by the local temperature slope, smoothed over nearby space with each place using its own flight length.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1103/PhysRevLett.51.1664">Luciani, Mora, Virmont 1983</a> and <a href="https://doi.org/10.1103/PhysRevLett.75.4405">Bychenkov et al. 1995</a>.</p><div class="mcard"><div class="mvis">
 <svg class="kern anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front; a bell-shaped kernel spreads each point's flux over its neighbours."><path d="M10,50 L110,50 C160,50 170,130 220,130 L310,130" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="bell"><path d="M110,175 C140,175 150,140 165,140 C180,140 190,175 220,175 Z" fill="var(--kin-soft)" stroke="var(--kin)" stroke-width="2"/></g><text x="14" y="40" font-size="13" fill="var(--muted)">temperature</text><text x="14" y="194" font-size="13" fill="var(--muted)">bell: each place's own flight length</text></svg>
 <p class="eqlabel">\(\lambda_j = \sqrt{T}/\nu\)</p>
 </div><div class="mtxt">
-<p class="score">Testing error 0.0858 · rank 14 · tied with none.</p>
+<p class="score">Testing error 0.0858 · rank 14 · tied with none · run time 51.6 × Fourier's law.</p>
 </div></div></div></details>
 <details class="qa model" id="m-quasi" data-model="Quasi-steady"><summary>Model: Quasi-steady <span class="kind k-existing">existing</span></summary><div class="a"><p class="one"><b>The heat flow set by the local temperature slope, corrected for the plasma's own motion, assuming the heat flow settles at once to the plasma's present state.</b></p><p class="tagline">Similar to <a href="https://doi.org/10.1002/cpa.3160020403">Grad 1949</a> and <a href="https://doi.org/10.1063/1.1597472">Struchtrup, Torrilhon 2003</a>.</p><div class="mcard"><div class="mvis">
 <svg class="fo anim" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A temperature front with heat-flux arrows."><path d="M10,50 L110,50 C160,50 170,150 220,150 L310,150" fill="none" stroke="var(--ink)" stroke-width="3"/><g class="arrows" stroke="var(--base)" stroke-width="3" fill="var(--base)"><path d="M150,172 h28"/><path d="M178,166 l10,6 l-10,6 z"/><path d="M118,172 h10"/><path d="M128,168 l6,4 l-6,4 z"/><path d="M204,172 h10"/><path d="M214,168 l6,4 l-6,4 z"/></g><path d="M60,90 h50" stroke="var(--exist)" stroke-width="2"/><path d="M110,86 l8,4 l-8,4 z" fill="var(--exist)"/><text x="60" y="82" font-size="12" fill="var(--exist)">plasma flow</text><text x="14" y="40" font-size="13" fill="var(--muted)">hot</text><text x="280" y="140" font-size="13" fill="var(--muted)">cold</text><text x="14" y="194" font-size="13" fill="var(--muted)">arrows: Fourier's heat flow, corrected by the flow</text></svg>
@@ -922,51 +885,6 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
 <script>
 (function () {
   "use strict";
-  // ranking on the 32 testing cases: results/testing/ranking.json (order, ratio_to_comparison, tied_with) and figure/testing_map_data.csv (cost)
-  var R = [
-    [1, "Hybrid chain (a_q=2, a_tail=2)", "existing", 0.0106, 0.0563, 27.2, "2, 3"],
-    [2, "Dynamic chain J=6, linear tail", "existing", 0.0110, 0.0582, 14.8, "1, 3"],
-    [3, "5-moment chain, T-gradient source", "existing", 0.0116, 0.0616, 14.5, "1, 2"],
-    [4, "six-moment chain", "proposed", 0.0160, 0.0852, 1.49, "5, 6, 7, 8"],
-    [5, "Dynamic chain J=4", "existing", 0.0178, 0.0944, 13.0, "4, 7, 8"],
-    [6, "5-moment chain (q, r-r_M evolved)", "existing", 0.0178, 0.0946, 12.1, "4, 7, 8"],
-    [7, "Chain + q^2/p, in-loop tuned (beta, g, d)", "existing", 0.0204, 0.1085, 11.8, "4, 5, 6, 8"],
-    [8, "PINN local closure", "existing", 0.0229, 0.1218, 5.18, "4, 5, 6, 7, 9, 10"],
-    [9, "Chain q eq., depth kernel, source vt, corrected source", "existing", 0.0255, 0.1357, 65.5, "8"],
-    [10, "Chain + full second-order source", "existing", 0.0262, 0.139, 10.7, "8"],
-    [11, "relaxing flux", "proposed", 0.0348, 0.1851, 0.65, "13"],
-    [12, "Chain-closed q equation", "existing", 0.0362, 0.1922, 10.7, "13"],
-    [13, "learned kernel v2 + drive-rate term", "existing", 0.0375, 0.1994, 60.9, "11, 12"],
-    [14, "Linear kernel (local lambda)", "existing", 0.0858, 0.4555, 51.6, ""],
-    [15, "Linear kernel", "baseline", 0.1200, 0.6376, 2.10, "16"],
-    [16, "Flux-limited", "baseline", 0.1398, 0.7426, 1.16, "15, 17"],
-    [17, "Fourier's law", "baseline", 0.1882, 1, 1, "16"]
-  ];
-  var tb = document.querySelector("#rank tbody"), keys = ["rank", "name", "kind", "err", "ratio", "cost"];
-  function fmt(v, k) { if (k === "err") return v.toFixed(4); if (k === "ratio") return v === 1 ? "1" : v.toFixed(3); if (k === "cost") return v < 10 ? v.toFixed(2) : v.toFixed(1); return v; }
-  function draw() {
-    tb.innerHTML = "";
-    R.forEach(function (r) {
-      var tr = document.createElement("tr"); tr.className = "k-" + r[2];
-      for (var i = 0; i < 7; i++) { var td = document.createElement("td"); td.textContent = i < 6 ? fmt(r[i], keys[i]) : (r[6] || "none"); tr.appendChild(td); }
-      tb.appendChild(tr);
-    });
-  }
-  var cur = { k: 0, dir: 1 };
-  Array.prototype.forEach.call(document.querySelectorAll("#rank th[data-k]"), function (th, i) {
-    th.tabIndex = 0; th.setAttribute("role", "button");
-    function go() {
-      var idx = keys.indexOf(th.getAttribute("data-k")), num = th.getAttribute("data-t") === "n";
-      cur.dir = cur.k === idx ? -cur.dir : 1; cur.k = idx;
-      R.sort(function (a, b) { var x = a[idx], y = b[idx]; return (num ? x - y : String(x).localeCompare(String(y))) * cur.dir; });
-      Array.prototype.forEach.call(document.querySelectorAll("#rank th"), function (h) { h.removeAttribute("aria-sort"); });
-      th.setAttribute("aria-sort", cur.dir > 0 ? "ascending" : "descending");
-      draw();
-    }
-    th.addEventListener("click", go); th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-  });
-  draw();
-
   // map: figure/testing_map_data.csv rows shown=yes (err, cost); symbols and chain numbers as on figure/testing_map.png
   var M = [
     ["Fourier's law", "baseline", 0.18824, 1.0, ""],
@@ -1021,16 +939,6 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
     g.addEventListener("mouseenter", show); g.addEventListener("focus", show); g.addEventListener("click", show);
   });
 
-  // search: filter the expandable answers in every section
-  var q = document.getElementById("q"), cnt = document.getElementById("qcount"), qa = document.querySelectorAll("details.qa");
-  function filt() {
-    var s = q.value.trim().toLowerCase(), n = 0;
-    Array.prototype.forEach.call(qa, function (d) { var hit = !s || d.textContent.toLowerCase().indexOf(s) >= 0; d.hidden = !hit; if (hit) n++; if (s && hit && s.length > 2) d.open = true; if (!s) d.open = d.hasAttribute("data-default-open"); });
-    cnt.textContent = s ? n + " of " + qa.length + " answers match" : qa.length + " questions";
-    Array.prototype.forEach.call(document.querySelectorAll("section.block"), function (sec) { sec.classList.toggle("dim", !!s && !sec.querySelector("details.qa:not([hidden])")); });
-  }
-  q.addEventListener("input", filt); filt();
-  if (location.hash) { var t = document.querySelector(location.hash); if (t && t.tagName === "DETAILS") t.open = true; }
 })();
 (function () {
   "use strict";
@@ -1078,42 +986,35 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
     b.setAttribute("data-search", (t[1] + " " + t[2] + " " + t[5]).toLowerCase());
     b.innerHTML = '<svg viewBox="0 0 64 42" width="64" height="42" aria-hidden="true">' + ICON[t[4]] + '</svg><span class="t-name"></span><span class="t-err"></span>';
     b.querySelector(".t-name").textContent = t[1]; b.querySelector(".t-err").textContent = /^not/.test(t[3]) ? t[3] : "error " + t[3];
-    b.addEventListener("click", function () { openCard(t[0]); });
+    b.addEventListener("click", function () { openCard(t[0], true); });
     groups[t[2]].appendChild(b);
   });
   var byCard = {}, byLabel = {};
   T.forEach(function (t) { byCard[t[0]] = t; if (t[6]) byLabel[t[6]] = t[0]; if (t[7]) byLabel[t[7]] = t[0]; });
-  window.openCard = function (id) {
+  // one card at a time, shown only when its box is clicked; clicking the same box again closes it
+  var cards = document.querySelectorAll("details.model");
+  function tileOf(id) { return gal.querySelector('.tile[data-card="' + id + '"]'); }
+  function hideCard(d) { d.hidden = true; d.open = false; var b = tileOf(d.id); if (b) b.setAttribute("aria-pressed", "false"); }
+  Array.prototype.forEach.call(cards, function (d) { hideCard(d); d.addEventListener("toggle", function () { if (!d.open && !d.hidden) hideCard(d); }); });
+  Array.prototype.forEach.call(gal.querySelectorAll(".tile"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  window.openCard = function (id, fromTile) {
     var d = document.getElementById(id); if (!d) return;
-    d.hidden = false; d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (fromTile && !d.hidden) { hideCard(d); return; }
+    Array.prototype.forEach.call(cards, function (c) { if (c !== d) hideCard(c); });
+    d.hidden = false; d.open = true; var b = tileOf(id); if (b) b.setAttribute("aria-pressed", "true");
+    d.scrollIntoView({ block: fromTile ? "nearest" : "start", behavior: "smooth" });
     d.classList.add("flash"); setTimeout(function () { d.classList.remove("flash"); }, 1600);
   };
+  if (location.hash && /^#m-[\w-]+$/.test(location.hash)) openCard(location.hash.slice(1));
   // layer 3: from a card to its map mark and table row
   function marksOf(id) { return Array.prototype.filter.call(document.querySelectorAll("#mapsvg .mk"), function (g) { return byLabel[g.getAttribute("aria-label")] === id; }); }
-  function rowOf(id) { return document.querySelector('#rank tbody tr[data-card="' + id + '"]'); }
   Array.prototype.forEach.call(document.querySelectorAll("details.model"), function (d) {
     var id = d.id, box = document.createElement("p"); box.className = "deeper";
     if (marksOf(id).length) { var a = document.createElement("button"); a.type = "button"; a.textContent = "Show on the map"; a.addEventListener("click", function () { var ms = marksOf(id); document.getElementById("mapsvg").scrollIntoView({ block: "center", behavior: "smooth" }); ms.forEach(function (m) { m.classList.remove("pulse"); void m.getBBox(); m.classList.add("pulse"); m.dispatchEvent(new Event("focus")); }); setTimeout(function () { ms.forEach(function (m) { m.classList.remove("pulse"); }); }, 4200); }); box.appendChild(a); }
-    if (byCard[id] && byCard[id][7]) { var r = document.createElement("button"); r.type = "button"; r.textContent = "Show in the table"; r.addEventListener("click", function () { var tr = rowOf(id); if (!tr) return; tr.scrollIntoView({ block: "center", behavior: "smooth" }); tr.classList.remove("hl"); void tr.offsetWidth; tr.classList.add("hl"); }); box.appendChild(r); }
     var g = document.createElement("button"); g.type = "button"; g.textContent = "All models"; g.addEventListener("click", function () { document.getElementById("models").scrollIntoView({ behavior: "smooth" }); }); box.appendChild(g);
     var m = d.querySelector(".mtxt"); if (m) m.appendChild(box);
   });
-  function tagRows() { Array.prototype.forEach.call(document.querySelectorAll("#rank tbody tr"), function (tr) { var id = byLabel[tr.children[1].textContent]; if (id) tr.setAttribute("data-card", id); }); }
-  tagRows(); new MutationObserver(tagRows).observe(document.querySelector("#rank tbody"), { childList: true });
-  document.querySelector("#rank tbody").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-card]"); if (tr) openCard(tr.getAttribute("data-card")); });
   Array.prototype.forEach.call(document.querySelectorAll("#mapsvg .mk"), function (g) { var id = byLabel[g.getAttribute("aria-label")]; if (id) g.addEventListener("click", function () { openCard(id); }); });
-  // layer 1 on search: the overview first, filtered, matches highlighted
-  var q = document.getElementById("q"), timer, tiles = gal.querySelectorAll(".tile");
-  function filterTiles() {
-    var s = q.value.trim().toLowerCase(), n = 0;
-    Array.prototype.forEach.call(tiles, function (b) { var hit = !s || b.getAttribute("data-search").indexOf(s) >= 0; b.classList.toggle("off", !!s && !hit); b.classList.toggle("match", !!s && hit); if (s && hit) n++; });
-    Array.prototype.forEach.call(gal.querySelectorAll(".g-group"), function (g) { g.classList.toggle("off", !!s && !g.querySelector(".tile.match")); });
-    return n;
-  }
-  q.addEventListener("input", function () {
-    var n = filterTiles(); clearTimeout(timer);
-    if (n) timer = setTimeout(function () { document.getElementById("models").scrollIntoView({ block: "start", behavior: "smooth" }); }, 350);
-  });
 })();
 (function () {
   "use strict";
@@ -1254,12 +1155,6 @@ ul.lines{margin:.6rem 0 1rem;padding-left:1.2rem}ul.lines li{margin:.35rem 0}
   if (still) { draw(0.5); return; }
   var t0 = null; function loop(ts) { if (t0 === null) t0 = ts; var open = kn.closest("details"); if (!open || open.open) draw(((ts - t0) / 7000) % 1); requestAnimationFrame(loop); }
   draw(0); requestAnimationFrame(loop);
-})();
-(function () {
-  "use strict";
-  // overview table: each row opens its card
-  var t = document.getElementById("overview"); if (!t) return;
-  t.addEventListener("click", function (e) { var r = e.target.closest("tr[data-card]"); if (!r || !window.openCard) return; e.preventDefault(); window.openCard(r.getAttribute("data-card")); });
 })();
 (function () {
   "use strict";
